@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light">
+    <title>Ôn tập Tổng hợp PPLLT (Bài 6, 7, 8 — 55 câu)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            future: {
+                hoverOnlyWhenSupported: true
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            overscroll-behavior-y: none;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overscroll-behavior-y: none;
+        }
+        ::selection {
+            background-color: #dbeafe;
+            color: #1e3a8a;
+        }
+        input, textarea, select {
+            caret-color: #1d4ed8;
+        }
+        @media (pointer: coarse) {
+            input[type="text"], textarea, select {
+                font-size: 16px;
+            }
+        }
+        button, a, [role="button"], [role="radio"], [role="checkbox"], .control-btn, .topic-tab, .option-box, .nav-btn {
+            touch-action: manipulation;
+        }
+        button, [role="button"], .control-btn, .topic-tab, .nav-btn {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        button:focus-visible, input:focus-visible, [role="button"]:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+        .safe-top {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .safe-x {
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+        }
+        .exam-radio {
+            appearance: none;
+            width: 20px; height: 20px;
+            border: 2px solid #6b7280; border-radius: 50%;
+            outline: none; cursor: pointer; position: relative;
+            flex-shrink: 0; background-color: #fff;
+            transition: border-color 140ms ease-out, background-color 140ms ease-out;
+        }
+        .exam-radio:checked { border-color: #1d4ed8; background-color: #fff; }
+        .exam-radio:checked::after {
+            content: ''; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 10px; height: 10px; border-radius: 50%;
+            background-color: #1d4ed8;
+        }
+        .exam-checkbox {
+            appearance: none;
+            width: 19px; height: 19px;
+            border: 2px solid #6b7280; border-radius: 4px;
+            outline: none; cursor: pointer; position: relative;
+            flex-shrink: 0; background-color: #fff;
+            transition: border-color 140ms ease-out, background-color 140ms ease-out;
+        }
+        .exam-checkbox:checked { border-color: #1d4ed8; background-color: #1d4ed8; }
+        .exam-checkbox:checked::after {
+            content: ''; position: absolute;
+            left: 4px; top: 1px; width: 6px; height: 10px;
+            border: solid white; border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .option-box {
+            transition: border-color 140ms ease-out, background-color 140ms ease-out, transform 100ms ease-out;
+        }
+        .option-box:not(.graded-box):active {
+            transform: scale(0.99);
+            background-color: #eff6ff;
+        }
+        .nav-btn, .pressable {
+            transition: transform 100ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+        }
+        .nav-btn:active:not(:disabled), .pressable:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .option-box:hover:not(.graded-box) { border-color: #93c5fd; background-color: #f8fafc; }
+        }
+        .option-box.selected-box:not(.graded-box) { border-color: #2563eb; background-color: #eff6ff; }
+        .option-box.correct-answer { border-color: #16a34a !important; background-color: #dcfce7 !important; }
+        .option-box.wrong-Selection { border-color: #dc2626 !important; background-color: #fee2e2 !important; }
+        .option-box.missed-correct { border-color: #16a34a !important; border-style: dashed !important; background-color: #f0fdf4 !important; }
+        .topic-strip {
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+        }
+        .topic-strip > button {
+            scroll-snap-align: start;
+        }
+        .sheet-scroll {
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex flex-col justify-between pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-24">
+
+    <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30 shadow-sm safe-top">
+        <!-- Row 1: Primary Bar -->
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2 safe-x">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-100 px-2 sm:px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-800 min-w-0">
+                    <svg class="hidden min-[360px]:block w-4 h-4 text-blue-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span id="headerTitleShort" class="sm:hidden truncate">PPLLT 6·7·8</span>
+                    <span id="headerTitle" class="hidden sm:inline truncate">Ôn tập Tổng hợp PPLLT (Bài 6, 7, 8)</span>
+                </div>
+                <div class="hidden lg:inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
+                    <button id="btnModeSingle" onclick="setViewMode('single')" class="pressable px-3 py-1.5 text-xs font-medium rounded-md bg-blue-700 text-white">
+                        Từng câu (Như thi thật)
+                    </button>
+                    <button id="btnModeAll" onclick="setViewMode('all')" class="pressable px-3 py-1.5 text-xs font-medium rounded-md text-slate-700 hover:text-slate-900">
+                        Xem toàn bộ 55 câu
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 bg-[#00338d] text-white px-2.5 sm:px-3.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg shadow-sm font-mono text-sm sm:text-base font-bold tracking-wider tabular-nums">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timerDisplay">70:00</span>
+                </div>
+
+                <button onclick="shuffleAndRestart()" title="Đảo vị trí câu hỏi, đảo đáp án và làm lại" class="hidden lg:inline-flex pressable items-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
+                    <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Đảo câu &amp; Làm lại
+                </button>
+                <button onclick="resetQuiz(false)" class="hidden lg:inline-flex pressable items-center min-h-[36px] px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
+                    Làm lại từ đầu
+                </button>
+                <button onclick="submitQuiz()" class="pressable inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[36px] px-3 sm:px-4 py-1.5 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-lg shadow-sm shrink-0">
+                    <svg class="w-3.5 h-3.5 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>NỘP BÀI</span>
+                </button>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Tùy chọn bài làm" class="lg:hidden pressable inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 shrink-0">
+                    <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                    <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile/Tablet Collapsible Utility Panel -->
+        <div id="mobileMenuDrawer" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-md">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 space-y-2.5 safe-x">
+                <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1">
+                    <button id="btnModeSingleMobile" onclick="setViewMode('single'); toggleMobileMenu(false)" class="pressable min-h-[42px] px-3 py-2 text-xs font-semibold rounded-lg bg-blue-700 text-white">
+                        Từng câu (Thi thật)
+                    </button>
+                    <button id="btnModeAllMobile" onclick="setViewMode('all'); toggleMobileMenu(false)" class="pressable min-h-[42px] px-3 py-2 text-xs font-medium rounded-lg text-slate-700">
+                        Xem tất cả (55)
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="shuffleAndRestart(); toggleMobileMenu(false)" class="pressable flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-300 rounded-xl">
+                        <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Đảo câu &amp; Làm lại
+                    </button>
+                    <button onclick="resetQuiz(false); toggleMobileMenu(false)" class="pressable flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-300 rounded-xl">
+                        <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                        </svg>
+                        Làm lại từ đầu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Horizontal Topic Filter & Compact Progress -->
+        <div class="bg-slate-50 border-t border-slate-200">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 safe-x">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1 min-w-0 topic-strip" id="topicTabs">
+                    <button onclick="selectTopic('all')" data-topic="all" class="topic-tab shrink-0 min-h-[34px] px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-full border transition bg-blue-700 text-white border-blue-700">
+                        <span class="sm:hidden">Tất cả</span>
+                        <span class="hidden sm:inline lg:hidden">Tất cả (55)</span>
+                        <span class="hidden lg:inline">Tất cả (55 câu)</span>
+                    </button>
+                    <button onclick="selectTopic('bai6')" data-topic="bai6" class="topic-tab shrink-0 min-h-[34px] px-2.5 sm:px-3 py-1 text-xs font-medium rounded-full border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+                        <span class="sm:hidden">Bài 6</span>
+                        <span class="hidden sm:inline lg:hidden">Bài 6 (15)</span>
+                        <span class="hidden lg:inline">Bài 6: Phong cách LT (15)</span>
+                    </button>
+                    <button onclick="selectTopic('bai7')" data-topic="bai7" class="topic-tab shrink-0 min-h-[34px] px-2.5 sm:px-3 py-1 text-xs font-medium rounded-full border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+                        <span class="sm:hidden">Bài 7</span>
+                        <span class="hidden sm:inline lg:hidden">Bài 7 (20)</span>
+                        <span class="hidden lg:inline">Bài 7: Phân loại lỗi (20)</span>
+                    </button>
+                    <button onclick="selectTopic('bai8')" data-topic="bai8" class="topic-tab shrink-0 min-h-[34px] px-2.5 sm:px-3 py-1 text-xs font-medium rounded-full border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+                        <span class="sm:hidden">Bài 8</span>
+                        <span class="hidden sm:inline lg:hidden">Bài 8 (20)</span>
+                        <span class="hidden lg:inline">Bài 8: Tối ưu hóa &amp; 4GL (20)</span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3 text-xs text-slate-600 shrink-0 pl-2 border-l border-slate-200 tabular-nums">
+                    <span title="Số câu đã làm"><span class="hidden sm:inline">Đã làm: </span><strong id="progressAnswered" class="text-blue-700">0/55</strong></span>
+                    <span title="Số câu đánh dấu" class="inline-flex items-center gap-1">
+                        <span class="hidden sm:inline">Đánh dấu: </span>
+                        <svg class="w-3.5 h-3.5 text-amber-500 sm:hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                        </svg>
+                        <strong id="progressFlagged" class="text-amber-600">0</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="scoreBanner" class="hidden max-w-5xl w-full mx-auto mt-3 sm:mt-4 px-3 sm:px-4 safe-x">
+        <div class="bg-white border-2 border-blue-600 rounded-xl p-4 sm:p-5 shadow-md flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+                    <div id="scoreBadge" class="w-16 h-16 rounded-full bg-blue-700 text-white flex flex-col items-center justify-center font-bold shadow shrink-0 tabular-nums">
+                        <span id="scorePoint" class="text-2xl leading-none">10</span>
+                        <span class="text-[10px] font-medium opacity-85 mt-0.5">ĐIỂM</span>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Kết quả bài làm của bạn</h2>
+                        <p id="scoreDetailText" class="text-sm text-slate-600 mt-0.5 tabular-nums">Đúng 55/55 câu (100%)</p>
+                        <div class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs">
+                            <span class="inline-flex items-center gap-1 text-green-700 font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block"></span> Đáp án đúng
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-red-600 font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span> Chọn sai
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-green-700 font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full border border-dashed border-green-600 bg-green-50 inline-block"></span> Bị bỏ sót
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
+                    <button id="btnScoreViewAll" onclick="setViewMode('all')" class="pressable min-h-[44px] sm:min-h-[38px] px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg">
+                        Xem chi tiết cả 55 câu
+                    </button>
+                    <button onclick="resetQuiz(false)" class="pressable min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white rounded-lg">
+                        Luyện tập lại
+                    </button>
+                </div>
+            </div>
+            <div id="topicBreakdown" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-200 tabular-nums"></div>
+        </div>
+    </div>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-4 py-3.5 sm:py-5 safe-x">
+        <div id="questionsContainer" class="space-y-4 sm:space-y-6"></div>
+    </main>
+
+    <!-- Question Grid Modal (Bottom Sheet on Mobile, Centered Dialog on Desktop) -->
+    <div id="gridModal" class="hidden fixed inset-0 bg-slate-900/45 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target === this) toggleGridModal(false)">
+        <div class="bg-white rounded-t-2xl sm:rounded-xl shadow-2xl max-w-2xl w-full max-h-[85dvh] sm:max-h-[80dvh] flex flex-col overflow-hidden">
+            <div class="sm:hidden flex justify-center pt-2.5 pb-1 bg-slate-100">
+                <div class="w-10 h-1 rounded-full bg-slate-300"></div>
+            </div>
+            <div class="px-4 sm:px-5 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base sm:text-sm font-bold text-slate-900">Danh sách câu hỏi</h3>
+                    <p class="text-xs text-slate-500">Chạm vào số câu để chuyển nhanh</p>
+                </div>
+                <button onclick="toggleGridModal(false)" aria-label="Đóng danh sách" class="pressable inline-flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="gridModalBody" class="p-4 sm:p-5 overflow-y-auto sheet-scroll grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600 safe-bottom">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#002896] inline-block"></span> Đang xem</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#8ea4d2] inline-block"></span> Đã trả lời</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Chưa làm</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Đánh dấu</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-slate-200 shadow-[0_-2px_10px_rgba(15,23,42,0.06)] z-30 safe-bottom">
+        <div class="max-w-6xl mx-auto flex items-center justify-between safe-x">
+            <div class="hidden lg:flex bg-[#00338d] text-white px-4 py-2.5 flex-col justify-center shrink-0 self-stretch">
+                <div id="footerTitle" class="text-xs font-bold tracking-wider uppercase">TỔNG HỢP PPLLT (6·7·8)</div>
+                <div id="footerSubtitle" class="text-[11px] text-blue-100 opacity-90">Phong cách • Phân loại lỗi • Tối ưu hóa</div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-center gap-2 py-2 px-3 w-full lg:flex-1 min-w-0">
+                <button onclick="prevQuestion()" id="btnPrevQuestion" class="nav-btn inline-flex items-center justify-center gap-1 min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 rounded-xl sm:rounded-full text-sm sm:text-xs font-semibold sm:font-medium bg-slate-100 text-slate-700 border border-slate-200 sm:border-0 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none shrink-0">
+                    <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span class="sm:hidden">Trước</span>
+                    <span class="hidden sm:inline">Câu trước</span>
+                </button>
+
+                <div id="paginationContainer" class="hidden sm:flex items-center gap-1.5 overflow-x-auto py-1 px-1 no-scrollbar min-w-0"></div>
+
+                <button onclick="toggleGridModal(true)" id="btnMobileGrid" class="sm:hidden nav-btn flex-1 min-h-[44px] px-2.5 rounded-xl bg-blue-50 text-blue-900 border border-blue-200 flex items-center justify-center gap-1.5 text-[13px] font-bold whitespace-nowrap tabular-nums">
+                    <svg class="w-4 h-4 text-blue-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                    <span id="mobilePageIndicator">Câu 1/55</span>
+                </button>
+
+                <button onclick="nextQuestion()" id="btnNextQuestion" class="nav-btn inline-flex items-center justify-center gap-1 min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 rounded-xl sm:rounded-full text-sm sm:text-xs font-semibold sm:font-medium bg-blue-700 text-white sm:bg-slate-200 sm:text-slate-700 hover:bg-blue-800 sm:hover:bg-slate-300 disabled:opacity-40 disabled:pointer-events-none shrink-0">
+                    <span class="sm:hidden">Tiếp</span>
+                    <span class="hidden sm:inline">Câu tiếp</span>
+                    <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <button onclick="toggleGridModal(true)" title="Mở toàn bộ danh sách câu hỏi" class="hidden sm:inline-flex nav-btn items-center min-h-[36px] px-3 rounded-full text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 shrink-0">
+                    Bảng câu
+                </button>
+            </div>
+            <div class="hidden xl:flex items-center gap-2 px-4 py-2 text-[11px] text-slate-500 shrink-0 tabular-nums">
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                <span id="footerCount">55 câu tổng hợp</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ================== DỮ LIỆU GỐC TỪ 3 FILE ==================
+        const RAW_BAI6 = [
+            {
+                id: 1, type: 'single',
+                question: 'Một biểu thức "sáng sủa" nên có đặc điểm nào sau đây?',
+                options: [
+                    { key: 'A', text: 'Giấu thông tin bằng cách dùng tên biến trừu tượng.' },
+                    { key: 'B', text: 'Rút ngắn tối đa bằng cách viết gộp nhiều điều kiện.' },
+                    { key: 'C', text: 'Dễ đọc, dễ hiểu, phản ánh đúng ý đồ lập trình.' },
+                    { key: 'D', text: 'Dùng ký hiệu và toán tử phức tạp để thể hiện chuyên môn.' }
+                ],
+                correct: ['C'],
+                explanation: 'Biểu thức "sáng sủa" là biểu thức dễ đọc, dễ hiểu, phản ánh đúng ý đồ của lập trình viên — giúp người đọc nhanh chóng nắm được logic.'
+            },
+            {
+                id: 2, type: 'single',
+                question: 'Khi nào cần sử dụng dấu ngoặc trong biểu thức điều kiện một cách rõ ràng?',
+                options: [
+                    { key: 'A', text: 'Khi viết mã cho các hệ điều hành khác nhau để tránh lỗi cú pháp.' },
+                    { key: 'B', text: 'Khi muốn đảm bảo cả người và máy hiểu đúng logic điều kiện.' },
+                    { key: 'C', text: 'Khi biểu thức dài hơn ba dòng hoặc có chứa số học phức tạp.' },
+                    { key: 'D', text: 'Khi dùng biểu thức điều kiện có chứa nhiều biến ký tự.' }
+                ],
+                correct: ['B'],
+                explanation: 'Dấu ngoặc được dùng để đảm bảo cả người đọc và trình biên dịch hiểu đúng thứ tự ưu tiên của logic điều kiện, tránh tối nghĩa.'
+            },
+            {
+                id: 3, type: 'single',
+                question: 'Mục đích quan trọng nhất của việc tạo chú thích trong chương trình là gì?',
+                options: [
+                    { key: 'A', text: 'Tạo điều kiện để người dùng cuối đọc hiểu chương trình dễ hơn.' },
+                    { key: 'B', text: 'Giúp trình biên dịch hiểu chính xác các khối mã phức tạp.' },
+                    { key: 'C', text: 'Hỗ trợ người lập trình và người đọc khác dễ hiểu và bảo trì mã.' },
+                    { key: 'D', text: 'Nhắc lại nội dung của mã nguồn một cách ngắn gọn.' }
+                ],
+                correct: ['C'],
+                explanation: 'Chú thích chủ yếu để hỗ trợ lập trình viên và người đọc khác hiểu rõ mã, từ đó dễ dàng bảo trì và mở rộng chương trình.'
+            },
+            {
+                id: 4, type: 'single',
+                question: 'Biểu thức điều kiện được viết theo hướng "tự nhiên" giúp ích gì cho lập trình viên?',
+                options: [
+                    { key: 'A', text: 'Giúp người đọc hình dung rõ logic chương trình, giảm sai sót.' },
+                    { key: 'B', text: 'Giúp lập trình viên rút ngắn số dòng lệnh cần viết trong chương trình.' },
+                    { key: 'C', text: 'Giúp tăng tốc độ biên dịch và thực thi chương trình.' },
+                    { key: 'D', text: 'Giúp phần mềm hoạt động ổn định trên mọi nền tảng.' }
+                ],
+                correct: ['A'],
+                explanation: 'Viết biểu thức điều kiện theo hướng "tự nhiên" giúp người đọc dễ hình dung luồng logic, từ đó giảm sai sót khi đọc hoặc bảo trì.'
+            },
+            {
+                id: 5, type: 'single',
+                question: 'Một biểu thức phức tạp nên được phân tách thành các phần đơn giản hơn để làm gì?',
+                options: [
+                    { key: 'A', text: 'Giúp trình biên dịch hiểu rõ logic của biểu thức.' },
+                    { key: 'B', text: 'Giúp đọc hiểu, gỡ lỗi và kiểm thử mã nguồn dễ dàng hơn.' },
+                    { key: 'C', text: 'Giúp người lập trình giảm số biến cần khai báo trong biểu thức.' },
+                    { key: 'D', text: 'Giúp biểu thức chạy nhanh hơn trên hệ điều hành cụ thể.' }
+                ],
+                correct: ['B'],
+                explanation: 'Tách biểu thức phức tạp thành các phần nhỏ giúp đọc hiểu, gỡ lỗi và kiểm thử dễ dàng hơn, đồng thời giảm khả năng mắc lỗi logic.'
+            },
+            {
+                id: 6, type: 'single',
+                question: 'Nguyên tắc "dùng dấu ngoặc để tránh tối nghĩa" giúp cải thiện điều gì?',
+                options: [
+                    { key: 'A', text: 'Sự độc lập của module trong phần mềm.' },
+                    { key: 'B', text: 'Cấu trúc hệ thống file mã nguồn của dự án.' },
+                    { key: 'C', text: 'Tối ưu hoá tốc độ chạy chương trình.' },
+                    { key: 'D', text: 'Tính rõ ràng và khả năng bảo trì biểu thức logic.' }
+                ],
+                correct: ['D'],
+                explanation: 'Dùng dấu ngoặc giúp biểu thức logic trở nên rõ ràng, không bị hiểu nhầm — từ đó tăng khả năng bảo trì và đọc hiểu.'
+            },
+            {
+                id: 7, type: 'multi', maxSelect: 2,
+                question: 'Khi viết chú thích trong chương trình, đâu là yêu cầu nên được đảm bảo? (Chọn 2 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Cần cập nhật chú thích thường xuyên nếu có thay đổi trong mã nguồn.' },
+                    { key: 'B', text: 'Phải sử dụng ngôn ngữ chuyên ngành để đảm bảo tính học thuật.' },
+                    { key: 'C', text: 'Chỉ cần chú thích tên hàm, không cần chú thích các đoạn mã phức tạp.' },
+                    { key: 'D', text: 'Chú thích phải rõ ràng, ngắn gọn, không gây hiểu nhầm cho người đọc.' }
+                ],
+                correct: ['A', 'D'],
+                explanation: 'Chú thích phải được cập nhật khi code thay đổi (A) và phải rõ ràng, ngắn gọn, không gây hiểu nhầm (D).'
+            },
+            {
+                id: 8, type: 'multi', maxSelect: 2,
+                question: 'Vì sao các biểu thức điều kiện nên được viết theo phong cách "tự nhiên"? (Chọn 2 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Để chương trình trở nên dễ hiểu, giống như đọc ngôn ngữ đời sống.' },
+                    { key: 'B', text: 'Vì đây là yêu cầu bắt buộc của hầu hết các trình biên dịch hiện nay.' },
+                    { key: 'C', text: 'Tránh gây nhầm lẫn cho người đọc khi biểu thức logic trở nên quá máy móc.' },
+                    { key: 'D', text: 'Giúp người viết mã tiết kiệm thời gian khi phân tích logic.' }
+                ],
+                correct: ['A', 'C'],
+                explanation: 'Viết tự nhiên giúp chương trình dễ hiểu như ngôn ngữ đời sống (A) và tránh nhầm lẫn khi biểu thức quá máy móc (C).'
+            },
+            {
+                id: 9, type: 'multi', maxSelect: 3,
+                question: 'Những biểu hiện của mã nguồn được viết theo phong cách lập trình tốt là gì? (Chọn 3 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Tránh tối đa các biểu thức dài dòng và trừu tượng.' },
+                    { key: 'B', text: 'Cấu trúc rõ ràng, lồng nhau đúng quy tắc và có thụt lề nhất quán.' },
+                    { key: 'C', text: 'Sử dụng các ký hiệu đặc biệt để rút gọn biểu thức cho ngắn gọn.' },
+                    { key: 'D', text: 'Sử dụng tối đa các hàm hệ thống để đảm bảo hiệu năng.' },
+                    { key: 'E', text: 'Có chú thích hợp lý, tên định danh dễ hiểu và biểu thức sáng sủa.' }
+                ],
+                correct: ['A', 'B', 'E'],
+                explanation: 'Phong cách tốt: tránh biểu thức dài dòng/trừu tượng (A), cấu trúc rõ ràng/thụt lề nhất quán (B), có chú thích hợp lý/tên rõ ràng/biểu thức sáng sủa (E).'
+            },
+            {
+                id: 10, type: 'multi', maxSelect: 3,
+                question: 'Tại sao nguyên tắc "ẩn thông tin" trong lập trình lại quan trọng? (Chọn 3 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Tăng tính bảo mật bằng cách che giấu chi tiết thực hiện phương thức.' },
+                    { key: 'B', text: 'Giảm số dòng mã nguồn và tiết kiệm thời gian phát triển.' },
+                    { key: 'C', text: 'Tránh phải viết lại các phần mã cũ khi có thay đổi nhỏ trong logic.' },
+                    { key: 'D', text: 'Giúp người sử dụng chỉ cần biết cách gọi mà không quan tâm nội dung bên trong.' },
+                    { key: 'E', text: 'Giúp thiết kế chương trình theo hướng module hóa và dễ thay đổi.' }
+                ],
+                correct: ['C', 'D', 'E'],
+                explanation: 'Ẩn thông tin giúp tránh phải viết lại mã cũ khi có thay đổi (C), người dùng chỉ cần biết cách gọi (D), thiết kế theo hướng module hóa, dễ thay đổi (E).'
+            },
+            {
+                id: 11, type: 'multi', maxSelect: 3,
+                question: 'Khi nào nên tách một biểu thức điều kiện phức tạp thành các biểu thức nhỏ hơn? (Chọn 3 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Khi biểu thức gây rối mắt hoặc khó theo dõi luồng logic.' },
+                    { key: 'B', text: 'Khi cần làm rõ từng phần logic để dễ gỡ lỗi và kiểm thử.' },
+                    { key: 'C', text: 'Khi lập trình viên muốn rút gọn chương trình cho đẹp mắt hơn.' },
+                    { key: 'D', text: 'Khi cần chia sẻ biểu thức đó giữa nhiều hàm khác nhau.' },
+                    { key: 'E', text: 'Khi chương trình bị lỗi biên dịch do quá nhiều điều kiện.' }
+                ],
+                correct: ['A', 'B', 'D'],
+                explanation: 'Tách khi: biểu thức gây rối mắt/khó theo dõi (A), cần làm rõ để dễ gỡ lỗi/kiểm thử (B), cần chia sẻ biểu thức giữa nhiều hàm (D).'
+            },
+            {
+                id: 12, type: 'truefalse',
+                question: 'Chọn "Đúng" hoặc "Sai" cho từng nhận định dưới đây về nguyên tắc tạo chú thích trong lập trình:',
+                statements: [
+                    { text: 'Một chú thích tốt phải ngắn gọn và thể hiện được ý đồ mã nguồn.', correct: 'Đúng' },
+                    { text: 'Không cần cập nhật chú thích khi mã thay đổi vì sẽ mất thời gian.', correct: 'Sai' },
+                    { text: 'Chú thích chỉ nên viết cho các dòng mã dài và phức tạp.', correct: 'Sai' },
+                    { text: 'Chú thích cần tránh phủ định nội dung của đoạn mã đi kèm.', correct: 'Đúng' }
+                ],
+                explanation: '(1) Đúng — chú thích tốt ngắn gọn, phản ánh ý đồ. (2) Sai — phải cập nhật khi mã thay đổi. (3) Sai — cần chú thích ở bất kỳ đoạn mã cần thiết. (4) Đúng — tránh chú thích mâu thuẫn với mã.'
+            },
+            {
+                id: 13, type: 'truefalse',
+                question: 'Các nhận định về nguyên tắc "ẩn thông tin" trong phương thức sau là Đúng hay Sai?',
+                statements: [
+                    { text: 'Chỉ cần biết đầu vào, đầu ra và chức năng là đủ để sử dụng.', correct: 'Đúng' },
+                    { text: 'Người dùng phương thức cần hiểu cách thức bên trong nó hoạt động.', correct: 'Sai' },
+                    { text: 'Đây là một trong những nguyên lý cốt lõi của lập trình hướng đối tượng.', correct: 'Đúng' },
+                    { text: 'Việc ẩn chi tiết bên trong giúp giảm rối loạn trong thiết kế phần mềm.', correct: 'Đúng' }
+                ],
+                explanation: '(1) Đúng — chỉ cần biết interface. (2) Sai — không cần biết chi tiết bên trong. (3) Đúng — encapsulation là nguyên lý cốt lõi của OOP. (4) Đúng — giảm phức tạp thiết kế.'
+            },
+            {
+                id: 14, type: 'matching',
+                question: 'Ghép nguyên tắc với lợi ích chính mà nó mang lại:',
+                tags: [
+                    'Giảm lỗi, dễ kiểm thử và dễ theo dõi logic',
+                    'Người đọc dễ hiểu và tránh hiểu nhầm chức năng',
+                    'Dễ thay đổi, rõ ý nghĩa, tăng khả năng bảo trì',
+                    'Mã gần ngôn ngữ con người, tăng khả năng đọc hiểu'
+                ],
+                items: [
+                    { label: 'Tách biểu thức phức tạp', mode: 'single', correct: ['Giảm lỗi, dễ kiểm thử và dễ theo dõi logic'] },
+                    { label: 'Đặt tên định danh rõ ràng', mode: 'single', correct: ['Người đọc dễ hiểu và tránh hiểu nhầm chức năng'] },
+                    { label: 'Dùng hằng số thay cho số nguyên', mode: 'single', correct: ['Dễ thay đổi, rõ ý nghĩa, tăng khả năng bảo trì'] },
+                    { label: 'Viết biểu thức điều kiện tự nhiên', mode: 'single', correct: ['Mã gần ngôn ngữ con người, tăng khả năng đọc hiểu'] }
+                ],
+                explanation: 'Tách biểu thức → giảm lỗi, dễ kiểm thử. Tên rõ ràng → tránh hiểu nhầm. Hằng số thay số nguyên → dễ thay đổi, rõ ý nghĩa. Biểu thức tự nhiên → gần ngôn ngữ con người.'
+            },
+            {
+                id: 15, type: 'fill',
+                question: 'Chọn một từ hoặc cụm từ thích hợp để điền vào chỗ trống trong mỗi câu sau:',
+                blanks: [
+                    { prompt: '1. Một trong những nguyên tắc quan trọng khi viết biểu thức điều kiện là đảm bảo tính ___ giúp người đọc dễ hình dung logic chương trình.', accept: ['tự nhiên', 'tu nhien', 'natural'] },
+                    { prompt: '2. Phong cách lập trình tốt giúp chương trình trở nên ___ hơn, dễ đọc, dễ hiểu và dễ bảo trì, từ đó giảm thiểu chi phí trong quá trình phát triển phần mềm.', accept: ['sáng sủa', 'sang sua', 'rõ ràng', 'ro rang'] },
+                    { prompt: '3. Khi gặp các số như 10, 65, 100 xuất hiện trực tiếp trong mã mà không có giải thích, chúng được gọi là các số ___.', accept: ['ma thuật', 'ma thuat', 'magic', 'magic number', 'magic numbers'] },
+                    { prompt: '4. Trong lập trình hướng đối tượng, nguyên tắc "ẩn thông tin" cho rằng một phương thức nên được xem như một ___ nghĩa là người dùng chỉ cần biết chức năng mà không cần hiểu chi tiết bên trong.', accept: ['hộp đen', 'hop den', 'black box'] }
+                ],
+                explanation: 'Đáp án: (1) tự nhiên; (2) sáng sủa (rõ ràng); (3) ma thuật (magic number); (4) hộp đen (black box).'
+            }
+        ];
+
+        const RAW_BAI7 = [
+            // ===== PHẦN 1: TRẮC NGHIỆM CHỌN 1 (10 CÂU) =====
+            {
+                id: 1, section: 'I', type: 'single',
+                question: 'Trong quá trình phát triển phần mềm, lỗi "ý đồ thiết kế sai" được hiểu là gì?',
+                options: [
+                    { key: 'A', text: 'Lỗi phát sinh khi hệ thống không cài đặt được do lỗi biên dịch.' },
+                    { key: 'B', text: 'Lỗi xuất hiện khi nhà thiết kế chọn mô hình, kiến trúc hoặc thuật toán sai.' },
+                    { key: 'C', text: 'Lỗi xảy ra khi giao diện không đúng tiêu chuẩn thiết kế UX/UI.' },
+                    { key: 'D', text: 'Lỗi xảy ra do sử dụng sai quy tắc đặt tên biến và hàm trong mã nguồn.' }
+                ],
+                correct: ['B'],
+                explanation: 'Lỗi "ý đồ thiết kế sai" xảy ra khi nhà thiết kế lựa chọn sai mô hình, kiến trúc hoặc thuật toán — sai ngay từ tầng ý đồ, không phải lỗi cú pháp hay UI.'
+            },
+            {
+                id: 2, section: 'I', type: 'single',
+                question: 'Hậu quả nghiêm trọng nhất của lỗi "ý đồ thiết kế sai" trong một dự án phần mềm là gì?',
+                options: [
+                    { key: 'A', text: 'Làm toàn bộ hệ thống không thể triển khai và buộc phải thiết kế lại.' },
+                    { key: 'B', text: 'Làm giao diện trở nên khó sử dụng và thiếu trực quan với người dùng.' },
+                    { key: 'C', text: 'Khiến đội kiểm thử phải viết lại toàn bộ các bộ kiểm thử từ đầu.' },
+                    { key: 'D', text: 'Khiến cho tiến độ dự án bị chậm từ vài ngày đến vài tuần tùy mức độ.' }
+                ],
+                correct: ['A'],
+                explanation: 'Sai ý đồ thiết kế ở tầng cao có thể khiến toàn bộ hệ thống không thể triển khai, phải thiết kế lại từ đầu — hậu quả nghiêm trọng và tốn kém nhất.'
+            },
+            {
+                id: 3, section: 'I', type: 'single',
+                question: 'Lỗi "hiểu sai chức năng" thường phát sinh trong giai đoạn nào của quy trình phát triển phần mềm?',
+                options: [
+                    { key: 'A', text: 'Giai đoạn đặc tả và triển khai chức năng dựa trên yêu cầu đã phân tích.' },
+                    { key: 'B', text: 'Giai đoạn phát hành phần mềm và hướng dẫn sử dụng cho người dùng.' },
+                    { key: 'C', text: 'Giai đoạn kiểm thử tích hợp toàn hệ thống và chuẩn bị triển khai.' },
+                    { key: 'D', text: 'Giai đoạn thiết kế sơ đồ giao diện đồ họa người dùng (GUI).' }
+                ],
+                correct: ['A'],
+                explanation: 'Lỗi hiểu sai chức năng phát sinh ở giai đoạn đặc tả và triển khai — khi lập trình viên triển khai chức năng dựa trên yêu cầu nhưng hiểu sai hoặc bỏ sót.'
+            },
+            {
+                id: 4, section: 'I', type: 'single',
+                question: 'Lỗi cú pháp được phát hiện trong quá trình nào của quá trình phát triển phần mềm?',
+                options: [
+                    { key: 'A', text: 'Khi chương trình được biên dịch bởi trình biên dịch để chuyển thành mã máy.' },
+                    { key: 'B', text: 'Khi hệ điều hành không cho phép phần mềm truy cập đến tài nguyên cần thiết.' },
+                    { key: 'C', text: 'Khi người dùng thực hiện các thao tác nhập liệu không hợp lệ từ giao diện.' },
+                    { key: 'D', text: 'Trong quá trình kiểm thử tích hợp sau khi viết xong toàn bộ hệ thống.' }
+                ],
+                correct: ['A'],
+                explanation: 'Lỗi cú pháp được phát hiện ở bước biên dịch (compile-time), khi trình biên dịch phân tích mã nguồn và báo lỗi.'
+            },
+            {
+                id: 5, section: 'I', type: 'single',
+                question: 'Đặc điểm chính nào giúp phân biệt lỗi cú pháp với các loại lỗi khác?',
+                options: [
+                    { key: 'A', text: 'Lỗi cú pháp được phát hiện bởi trình biên dịch trước khi chương trình thực thi.' },
+                    { key: 'B', text: 'Lỗi cú pháp thường xuất hiện sau khi chương trình đã chạy trong thời gian dài.' },
+                    { key: 'C', text: 'Lỗi cú pháp có thể gây ra tác động vật lý đến phần cứng của hệ thống.' },
+                    { key: 'D', text: 'Lỗi cú pháp chỉ xuất hiện trên các ngôn ngữ lập trình kiểu thông dịch.' }
+                ],
+                correct: ['A'],
+                explanation: 'Lỗi cú pháp được phát hiện bởi trình biên dịch trước khi chương trình chạy (compile-time) — đây là đặc điểm phân biệt rõ nhất với lỗi runtime và logic.'
+            },
+            {
+                id: 6, section: 'I', type: 'single',
+                question: 'Lỗi hiệu ứng phụ thường gặp nhất trong trường hợp nào dưới đây?',
+                options: [
+                    { key: 'A', text: 'Khi lập trình viên không viết đủ test case để kiểm thử tính năng mới.' },
+                    { key: 'B', text: 'Khi một thư viện bên ngoài không tương thích với hệ điều hành hiện tại.' },
+                    { key: 'C', text: 'Khi có một biến toàn cục bị thay đổi không kiểm soát từ chương trình con.' },
+                    { key: 'D', text: 'Khi người dùng mở đồng thời nhiều tab của cùng một ứng dụng.' }
+                ],
+                correct: ['C'],
+                explanation: 'Lỗi hiệu ứng phụ (side effect) thường xảy ra khi chương trình con thay đổi biến toàn cục hoặc tham số truyền vào một cách không kiểm soát.'
+            },
+            {
+                id: 7, section: 'I', type: 'single',
+                question: 'Trong ví dụ phân số, vì sao thủ tục "rút gọn" lại được xem là thủ tục chịu tải lớn?',
+                options: [
+                    { key: 'A', text: 'Vì nó chỉ dùng trong trường hợp đặc biệt và không phổ biến.' },
+                    { key: 'B', text: 'Vì thủ tục này được viết bằng cách gọi đệ quy nhiều lần liên tiếp.' },
+                    { key: 'C', text: 'Vì thủ tục này là chức năng phụ, không ảnh hưởng đến phép toán chính.' },
+                    { key: 'D', text: 'Vì nó nằm ở trung tâm các thao tác như cộng, trừ, nhân, chia phân số.' }
+                ],
+                correct: ['D'],
+                explanation: 'Rút gọn là thủ tục chịu tải (load-bearing) vì được gọi từ hầu hết các phép toán phân số (cộng, trừ, nhân, chia) — nếu sai sẽ lây lan sang nhiều chức năng khác.'
+            },
+            {
+                id: 8, section: 'I', type: 'single',
+                question: 'Ý nào sau đây là đúng về lỗi lây lan trong phần mềm?',
+                options: [
+                    { key: 'A', text: 'Lỗi do trình biên dịch không hỗ trợ đầy đủ cú pháp của ngôn ngữ lập trình.' },
+                    { key: 'B', text: 'Lỗi có khả năng tự sao chép sang các chương trình khác nếu không kiểm tra kỹ.' },
+                    { key: 'C', text: 'Lỗi xuất hiện do lập trình viên vô tình viết sai trong một module nào đó.' },
+                    { key: 'D', text: 'Lỗi do người dùng sử dụng sai chức năng hoặc truyền tham số không hợp lệ.' }
+                ],
+                correct: ['B'],
+                explanation: 'Lỗi lây lan có khả năng lan truyền/sao chép sang các chương trình, module khác nếu không được phát hiện và xử lý kịp thời.'
+            },
+            {
+                id: 9, section: 'I', type: 'single',
+                question: 'Một trong những nguyên nhân khiến lỗi lây lan trở nên nguy hiểm là gì?',
+                options: [
+                    { key: 'A', text: 'Vì lỗi này chỉ tác động tới một chương trình và không ảnh hưởng hệ thống.' },
+                    { key: 'B', text: 'Vì loại lỗi này chỉ lây khi người dùng sao chép mã nguồn sang thiết bị khác.' },
+                    { key: 'C', text: 'Vì người dùng không nhận thấy có lỗi cho đến khi chương trình bị phá hoại.' },
+                    { key: 'D', text: 'Vì chúng chỉ xuất hiện trong quá trình biên dịch mà không phát hiện được.' }
+                ],
+                correct: ['C'],
+                explanation: 'Lỗi lây lan nguy hiểm vì thường âm thầm lan rộng, người dùng không nhận ra cho đến khi chương trình bị phá hoại hoặc gây hậu quả nghiêm trọng.'
+            },
+            {
+                id: 10, section: 'I', type: 'single',
+                question: 'Câu nào thể hiện đúng nguyên lý an toàn trong lập trình phần mềm?',
+                options: [
+                    { key: 'A', text: 'Mọi chức năng đều phải có cơ chế ghi log để phát hiện lỗi khi cần thiết.' },
+                    { key: 'B', text: 'Chỉ những lỗi nghiêm trọng mới cần xử lý, các lỗi nhỏ có thể bỏ qua.' },
+                    { key: 'C', text: 'Lỗi sẽ không có tác động lớn nếu chúng không xuất hiện thường xuyên.' },
+                    { key: 'D', text: 'Mọi lỗi, dù nhỏ, đều cần được phát hiện sớm trước khi gây ra hậu quả.' }
+                ],
+                correct: ['D'],
+                explanation: 'Nguyên lý an toàn: phải phát hiện lỗi càng sớm càng tốt, mọi lỗi dù nhỏ đều cần được xử lý — không được chủ quan bỏ qua.'
+            },
+
+            // ===== PHẦN 2: TRẮC NGHIỆM NHIỀU ĐÁP ÁN (3 CÂU) =====
+            {
+                id: 11, section: 'II', type: 'multi', maxSelect: 2,
+                question: 'Những biện pháp nào giúp phòng tránh lỗi ý đồ thiết kế sai? (Chọn 2 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Thực hiện phỏng vấn đa chiều để hiểu đúng yêu cầu từ nhiều đối tượng người dùng.' },
+                    { key: 'B', text: 'Chỉ thiết kế sơ bộ rồi lập trình thử để đánh giá tính khả thi, sau đó mới hoàn chỉnh.' },
+                    { key: 'C', text: 'Áp dụng mô hình phát triển nhanh để kịp thời cập nhật các thay đổi trong yêu cầu.' },
+                    { key: 'D', text: 'Tổ chức đánh giá thiết kế bởi một nhóm độc lập nhằm phát hiện sai sót sớm.' }
+                ],
+                correct: ['A', 'D'],
+                explanation: 'Phỏng vấn đa chiều để hiểu đúng yêu cầu (A) và đánh giá thiết kế bởi nhóm độc lập (D) giúp phát hiện sớm sai ý đồ thiết kế trước khi triển khai.'
+            },
+            {
+                id: 12, section: 'II', type: 'multi', maxSelect: 2,
+                question: 'Trong quá trình lập trình, việc sử dụng biến toàn cục bừa bãi có thể dẫn đến hệ quả nào? (Chọn 2 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Tăng rủi ro lỗi không mong muốn do thay đổi giá trị trong nhiều ngữ cảnh khác nhau.' },
+                    { key: 'B', text: 'Giúp giảm số dòng mã vì không cần truyền tham số giữa các hàm.' },
+                    { key: 'C', text: 'Làm cho mã nguồn dễ hiểu hơn vì tất cả biến được khai báo tại một nơi duy nhất.' },
+                    { key: 'D', text: 'Gây hiệu ứng phụ không kiểm soát nếu biến bị thay đổi bởi các chương trình con.' }
+                ],
+                correct: ['A', 'D'],
+                explanation: 'Biến toàn cục bừa bãi tăng rủi ro lỗi do thay đổi giá trị ở nhiều ngữ cảnh (A) và gây hiệu ứng phụ không kiểm soát (D). B, C là ý sai (không phản ánh hậu quả tiêu cực).'
+            },
+            {
+                id: 13, section: 'II', type: 'multi', maxSelect: 3,
+                question: 'Những biểu hiện của hiệu ứng phụ trong phần mềm bao gồm? (Chọn 3 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Hàm thực hiện xong nhiệm vụ nhưng giá trị truyền vào cũng bị thay đổi.' },
+                    { key: 'B', text: 'Chương trình con thực hiện nhiều tác vụ không liên quan đến nhiệm vụ chính.' },
+                    { key: 'C', text: 'Hàm chạy nhanh hơn nhưng không trả về giá trị như kỳ vọng.' },
+                    { key: 'D', text: 'Một chương trình con thay đổi giá trị biến toàn cục không mong muốn.' },
+                    { key: 'E', text: 'Biến bị thay đổi do trùng tên giữa biến cục bộ và biến toàn cục.' }
+                ],
+                correct: ['A', 'D', 'E'],
+                explanation: 'Hiệu ứng phụ: (A) thay đổi giá trị tham số truyền vào, (D) thay đổi biến toàn cục ngoài ý muốn, (E) biến bị thay đổi do trùng tên cục bộ/toàn cục. B, C không phải hiệu ứng phụ.'
+            },
+
+            // ===== PHẦN 3: ĐÚNG/SAI (4 CÂU) =====
+            {
+                id: 14, section: 'III', type: 'truefalse',
+                question: 'Câu 14: Các phát biểu về lỗi "ý đồ thiết kế sai"',
+                statements: [
+                    { text: 'Loại lỗi này thường được phát hiện sau giai đoạn vận hành phần mềm.', correct: 'Đúng' },
+                    { text: 'Có thể sửa chữa hiệu quả lỗi này bằng cách chỉnh sửa cục bộ mã nguồn.', correct: 'Sai' },
+                    { text: 'Lỗi này thường bắt nguồn từ việc hiểu sai yêu cầu hoặc lựa chọn mô hình không phù hợp.', correct: 'Đúng' },
+                    { text: 'Dù thiết kế chi tiết đúng, nếu ý đồ sai thì vẫn có thể triển khai hệ thống tốt.', correct: 'Sai' }
+                ],
+                explanation: '(1) Đúng — lỗi ý đồ thường chỉ lộ khi vận hành. (2) Sai — không thể sửa cục bộ mà phải thiết kế lại. (3) Đúng — nguyên nhân là hiểu sai yêu cầu/chọn mô hình sai. (4) Sai — ý đồ sai thì không thể triển khai tốt.'
+            },
+            {
+                id: 15, section: 'III', type: 'truefalse',
+                question: 'Câu 15: Các phát biểu về lỗi "phân tích yêu cầu không đầy đủ và lệch lạc"',
+                statements: [
+                    { text: 'Hiểu sai về đơn vị đo hoặc quy ước là một ví dụ điển hình cho lỗi này.', correct: 'Đúng' },
+                    { text: 'Lỗi này gây ít ảnh hưởng vì chỉ liên quan đến biểu mẫu nhập liệu.', correct: 'Sai' },
+                    { text: 'Lỗi này chỉ ảnh hưởng trong giai đoạn lập trình, không ảnh hưởng người dùng cuối.', correct: 'Sai' },
+                    { text: 'Thiếu use case cụ thể khiến dễ bỏ sót yêu cầu chức năng.', correct: 'Đúng' }
+                ],
+                explanation: '(1) Đúng — hiểu sai đơn vị là ví dụ điển hình. (2) Sai — ảnh hưởng nghiêm trọng đến toàn bộ nghiệp vụ. (3) Sai — ảnh hưởng trực tiếp người dùng cuối. (4) Đúng — thiếu use case dễ bỏ sót yêu cầu.'
+            },
+            {
+                id: 16, section: 'III', type: 'truefalse',
+                question: 'Câu 16: Các phát biểu về "lỗi tại các đối tượng chịu tải"',
+                statements: [
+                    { text: 'Nếu thủ tục chịu tải sai, chỉ các thao tác trực tiếp liên quan mới bị lỗi.', correct: 'Sai' },
+                    { text: 'Các thủ tục như "rút gọn", "UCLN", "Mod" được gọi là thủ tục chịu tải vì ảnh hưởng nhiều hàm khác.', correct: 'Đúng' },
+                    { text: 'Càng xuống cấp thấp, mức chịu tải càng tăng và lỗi càng nghiêm trọng.', correct: 'Đúng' },
+                    { text: 'Đây là loại lỗi dễ sửa vì thường nằm trong các hàm nhỏ và đơn lẻ.', correct: 'Sai' }
+                ],
+                explanation: '(1) Sai — lỗi lan sang mọi chức năng phụ thuộc. (2) Đúng — rút gọn/UCLN/Mod là thủ tục chịu tải. (3) Đúng — càng xuống thấp chịu tải càng lớn. (4) Sai — dù hàm nhỏ nhưng ảnh hưởng rất lớn, khó gỡ lỗi.'
+            },
+            {
+                id: 17, section: 'III', type: 'truefalse',
+                question: 'Câu 17: Các phát biểu về lỗi "hiệu ứng phụ" trong lập trình',
+                statements: [
+                    { text: 'Lỗi hiệu ứng phụ chỉ xuất hiện trong ngôn ngữ lập trình hàm.', correct: 'Sai' },
+                    { text: 'Các biến địa phương luôn tránh được lỗi này, dù trùng tên với biến toàn cục.', correct: 'Sai' },
+                    { text: 'Xảy ra khi biến toàn cục bị thay đổi không mong muốn bởi chương trình con.', correct: 'Đúng' },
+                    { text: 'Nguyên lý địa phương có thể giúp hạn chế loại lỗi này hiệu quả.', correct: 'Đúng' }
+                ],
+                explanation: '(1) Sai — hiệu ứng phụ xảy ra ở mọi ngôn ngữ có biến mutable. (2) Sai — trùng tên vẫn gây shadowing/ảnh hưởng. (3) Đúng — biến toàn cục bị thay đổi là hiệu ứng phụ điển hình. (4) Đúng — nguyên lý địa phương giúp hạn chế.'
+            },
+
+            // ===== PHẦN 4: ĐIỀN KHUYẾT VÀ GHÉP CẶP (3 CÂU) =====
+            {
+                id: 18, section: 'IV', type: 'fill',
+                question: 'Chọn một từ hoặc cụm từ thích hợp để điền vào chỗ trống trong mỗi câu sau:',
+                blanks: [
+                    { prompt: '1. Lỗi hiệu ứng phụ có thể xảy ra khi chương trình con thay đổi giá trị của một ___ mà không có chủ đích rõ ràng từ người viết.', accept: ['biến toàn cục', 'bien toan cuc', 'global variable'] },
+                    { prompt: '2. Một thủ tục như "UCLN" có thể được gọi nhiều lần trong các hàm khác, vì vậy nó là một ___ quan trọng cần đảm bảo đúng đắn tuyệt đối.', accept: ['thủ tục chịu tải', 'thu tuc chiu tai', 'đối tượng chịu tải', 'doi tuong chiu tai', 'thủ tục chịu tải (hoặc đối tượng chịu tải)'] },
+                    { prompt: '3. Để phòng tránh lỗi phân tích yêu cầu lệch lạc, nhóm phát triển nên sử dụng ___ (hoặc mẫu thử / nguyên mẫu) để mô phỏng giao diện và chức năng sớm.', accept: ['prototype', 'mẫu thử', 'mau thu', 'nguyên mẫu', 'nguyen mau'] },
+                    { prompt: '4. Trong nguyên lý ___, mọi lỗi dù nhỏ phải được phát hiện sớm nhất có thể để tránh hậu quả về sau.', accept: ['an toàn', 'an toan', 'safety'] }
+                ],
+                explanation: 'Đáp án: (1) biến toàn cục; (2) thủ tục chịu tải (hoặc đối tượng chịu tải); (3) prototype (mẫu thử / nguyên mẫu); (4) an toàn.'
+            },
+            {
+                id: 19, section: 'IV', type: 'matching',
+                question: 'Kéo nguyên lý phù hợp với nội dung mô tả:',
+                tags: [
+                    'Phải phát hiện lỗi càng sớm càng tốt trước khi vận hành',
+                    'Tránh lỗi do biến toàn cục bị ảnh hưởng bởi chương trình con',
+                    'Lỗi nặng nhất là ở tầng cao và thấp nhất',
+                    'Người lập trình không dùng tri thức cơ bản một cách thường trực',
+                    'Lựa chọn sai mô hình, kiến trúc từ đầu dẫn đến thất bại hệ thống'
+                ],
+                items: [
+                    { label: 'Nguyên lý địa phương', mode: 'single', correct: ['Tránh lỗi do biến toàn cục bị ảnh hưởng bởi chương trình con'] },
+                    { label: 'Nguyên lý mức độ lỗi', mode: 'single', correct: ['Lỗi nặng nhất là ở tầng cao và thấp nhất'] },
+                    { label: 'Nguyên lý an toàn', mode: 'single', correct: ['Phải phát hiện lỗi càng sớm càng tốt trước khi vận hành'] },
+                    { label: 'Nguyên lý gián đoạn', mode: 'single', correct: ['Người lập trình không dùng tri thức cơ bản một cách thường trực'] }
+                ],
+                explanation: 'Nguyên lý địa phương → tránh lỗi biến toàn cục. Nguyên lý mức độ lỗi → lỗi nặng ở tầng cao/thấp nhất. Nguyên lý an toàn → phát hiện lỗi sớm. Nguyên lý gián đoạn → không dùng tri thức cơ bản thường trực. (Thẻ nhiễu: "Lựa chọn sai mô hình...".)'
+            },
+            {
+                id: 20, section: 'IV', type: 'matching',
+                question: 'Kéo ví dụ đúng với loại lỗi:',
+                tags: [
+                    'Lỗi ý đồ thiết kế sai',
+                    'Lỗi lây lan',
+                    'Lỗi phân tích yêu cầu lệch lạc',
+                    'Lỗi tại đối tượng chịu tải',
+                    'Lỗi hiểu sai chức năng'
+                ],
+                items: [
+                    { label: 'Báo cáo sản lượng sai do định nghĩa tuần khác nhau', mode: 'single', correct: ['Lỗi phân tích yêu cầu lệch lạc'] },
+                    { label: 'Thủ tục Mod sai gây sai UCLN', mode: 'single', correct: ['Lỗi tại đối tượng chịu tải'] },
+                    { label: 'Hệ thống xếp hàng bệnh viện dùng FIFO', mode: 'single', correct: ['Lỗi ý đồ thiết kế sai'] },
+                    { label: 'Không rút gọn phân số sau phép toán', mode: 'single', correct: ['Lỗi hiểu sai chức năng'] }
+                ],
+                explanation: 'Báo cáo sai do định nghĩa tuần → lỗi phân tích yêu cầu lệch lạc. Mod sai → UCLN sai → lỗi tại đối tượng chịu tải. Bệnh viện dùng FIFO → lỗi ý đồ thiết kế sai. Không rút gọn phân số → lỗi hiểu sai chức năng. (Thẻ nhiễu: "Lỗi lây lan".)'
+            }
+        ];
+
+        const RAW_BAI8 = [
+            // ===== PHẦN 1: TRẮC NGHIỆM MỘT ĐÁP ÁN (12 CÂU) =====
+            {
+                id: 1, section: 'I', type: 'single',
+                question: 'Công cụ nào sau đây thuộc nhóm CASE tools hỗ trợ quản lý mã nguồn và phiên bản?',
+                options: [
+                    { key: 'A', text: 'PVCS và Source Safe' },
+                    { key: 'B', text: 'Word và Excel' },
+                    { key: 'C', text: 'Paint' },
+                    { key: 'D', text: 'Oracle Forms' }
+                ],
+                correct: ['A'],
+                explanation: 'PVCS và Source Safe là các CASE tool chuyên hỗ trợ quản lý mã nguồn và phiên bản.'
+            },
+            {
+                id: 2, section: 'I', type: 'single',
+                question: 'Trong các ngôn ngữ sau đây, ngôn ngữ nào được phân loại vào nhóm ngôn ngữ lập trình thế hệ thứ tư?',
+                options: [
+                    { key: 'A', text: 'Assembler' },
+                    { key: 'B', text: 'Java' },
+                    { key: 'C', text: 'SQL' },
+                    { key: 'D', text: 'C++' }
+                ],
+                correct: ['C'],
+                explanation: 'SQL là ngôn ngữ khai báo, được xếp vào nhóm ngôn ngữ lập trình thế hệ thứ tư (4GL).'
+            },
+            {
+                id: 3, section: 'I', type: 'single',
+                question: 'Ưu điểm nổi bật nhất khi sử dụng ngôn ngữ 4GL trong quá trình phát triển ứng dụng là:',
+                options: [
+                    { key: 'A', text: 'Tối ưu tài nguyên phần cứng và giảm chi phí hệ thống' },
+                    { key: 'B', text: 'Rút ngắn thời gian phát triển nhờ cú pháp ngắn và công cụ hỗ trợ' },
+                    { key: 'C', text: 'Tự động phân tích hiệu năng khi mã nguồn được biên dịch' },
+                    { key: 'D', text: 'Cho phép lập trình viên viết mã hiệu suất cao cho hệ điều hành' }
+                ],
+                correct: ['B'],
+                explanation: '4GL giúp rút ngắn thời gian phát triển nhờ cú pháp ngắn gọn và các công cụ hỗ trợ tích hợp sẵn.'
+            },
+            {
+                id: 4, section: 'I', type: 'single',
+                question: 'Để giảm chi phí bộ nhớ khi lưu trữ bản đồ 2000 điểm thưa thớt trên lưới 200x150, phương án hợp lý là:',
+                options: [
+                    { key: 'A', text: 'Lưu trữ toàn bộ bản đồ vào một chuỗi nhị phân để nén dữ liệu' },
+                    { key: 'B', text: 'Tổ chức dữ liệu thành ba mảng một chiều để lưu vị trí và giá trị' },
+                    { key: 'C', text: 'Dùng mảng hai chiều kích thước đầy đủ để truy xuất nhanh hơn' },
+                    { key: 'D', text: 'Chuyển đổi toàn bộ dữ liệu thành ảnh bitmap để tăng hiệu suất' }
+                ],
+                correct: ['B'],
+                explanation: 'Dữ liệu thưa thớt nên dùng ba mảng một chiều (row, col, value) thay vì mảng 2 chiều đầy đủ để tiết kiệm bộ nhớ.'
+            },
+            {
+                id: 5, section: 'I', type: 'single',
+                question: 'Một trong các nguyên tắc giúp giảm không gian lưu trữ là:',
+                options: [
+                    { key: 'A', text: 'Lưu trữ tất cả dữ liệu để giảm chi phí tính toán lại về sau' },
+                    { key: 'B', text: 'Tính toán lại khi cần thay vì lưu trữ dữ liệu tạm không cần thiết' },
+                    { key: 'C', text: 'Sao chép dữ liệu ra tệp văn bản trước khi xử lý để dễ truy cập hơn' },
+                    { key: 'D', text: 'Sử dụng mảng kích thước lớn để không thiếu bộ nhớ khi chạy' }
+                ],
+                correct: ['B'],
+                explanation: 'Nguyên tắc: tính lại khi cần thay vì lưu trữ dữ liệu tạm không cần thiết, giúp giảm không gian lưu trữ.'
+            },
+            {
+                id: 6, section: 'I', type: 'single',
+                question: 'Không gian chương trình cần được tối ưu đặc biệt khi:',
+                options: [
+                    { key: 'A', text: 'Chương trình nhỏ nên tối ưu là không cần thiết để tiết kiệm thời gian' },
+                    { key: 'B', text: 'Dung lượng bộ nhớ có giới hạn hoặc môi trường bị ràng buộc phần cứng' },
+                    { key: 'C', text: 'Ngôn ngữ sử dụng không hỗ trợ hàm quản lý bộ nhớ động' },
+                    { key: 'D', text: 'Mã nguồn được chia thành nhiều tệp nên khó kiểm soát tổng kích thước' }
+                ],
+                correct: ['B'],
+                explanation: 'Khi bộ nhớ bị giới hạn hoặc môi trường ràng buộc phần cứng, việc tối ưu không gian chương trình trở nên đặc biệt quan trọng.'
+            },
+            {
+                id: 7, section: 'I', type: 'single',
+                question: 'Trong chương trình có nhiều thao tác cấp phát ô nhớ có kích thước giống nhau, giải pháp tối ưu nào nên được dùng?',
+                options: [
+                    { key: 'A', text: 'Tách mỗi lần cấp phát ra thành nhiều lệnh con để dễ kiểm soát hơn' },
+                    { key: 'B', text: 'Gom các thao tác cấp phát lại thành một lần cấp phát lớn hơn' },
+                    { key: 'C', text: 'Chuyển toàn bộ dữ liệu vào tệp nhị phân để giải phóng bộ nhớ RAM' },
+                    { key: 'D', text: 'Giảm kích thước mỗi lần cấp phát để tiết kiệm bộ nhớ sử dụng' }
+                ],
+                correct: ['B'],
+                explanation: 'Gom nhiều lần cấp phát nhỏ thành một lần cấp phát lớn giúp giảm chi phí quản lý bộ nhớ và phân mảnh.'
+            },
+            {
+                id: 8, section: 'I', type: 'single',
+                question: 'Trong xử lý mảng hoặc chuỗi, kỹ thuật "đặt lính canh" thường được sử dụng để đạt mục tiêu nào sau đây?',
+                options: [
+                    { key: 'A', text: 'Dễ dàng kiểm soát dữ liệu đầu vào nhờ có thêm phần tử đánh dấu biên' },
+                    { key: 'B', text: 'Tăng độ an toàn khi truy cập phần tử bằng cách kiểm tra kỹ điều kiện' },
+                    { key: 'C', text: 'Giúp xác định điểm dừng hợp lý và giảm số lần kiểm tra trong vòng lặp' },
+                    { key: 'D', text: 'Làm cho quá trình biên dịch dễ dàng bằng cách đơn giản hóa vòng lặp' }
+                ],
+                correct: ['C'],
+                explanation: 'Lính canh (sentinel) giúp xác định điểm dừng và loại bỏ việc kiểm tra biên trong mỗi lần lặp → giảm số lần kiểm tra.'
+            },
+            {
+                id: 9, section: 'I', type: 'single',
+                question: 'Khi trong vòng lặp có các phép tính không phụ thuộc vào giá trị lặp, cách tốt nhất để cải thiện hiệu suất là:',
+                options: [
+                    { key: 'A', text: 'Đưa các phép tính đó ra ngoài vòng lặp để tránh việc tính lại nhiều lần' },
+                    { key: 'B', text: 'Giữ nguyên trong vòng lặp để thuận tiện theo dõi khi kiểm thử chương trình' },
+                    { key: 'C', text: 'Gán giá trị cố định ngay trong biểu thức điều kiện để tăng tốc độ duyệt' },
+                    { key: 'D', text: 'Tận dụng kết quả tạm thời và lưu vào một biến toàn cục để sử dụng lại' }
+                ],
+                correct: ['A'],
+                explanation: 'Loop-invariant code motion: đưa phép tính không đổi ra ngoài vòng lặp để chỉ tính một lần.'
+            },
+            {
+                id: 10, section: 'I', type: 'single',
+                question: 'Một lý do khiến các lập trình viên thường tránh dùng phép nhân bên trong vòng lặp là vì:',
+                options: [
+                    { key: 'A', text: 'Phép nhân thường chỉ dùng khi xử lý các số nguyên dương nhỏ và đơn giản' },
+                    { key: 'B', text: 'Phép nhân làm kết quả dễ bị sai lệch khi xử lý trên dữ liệu lớn' },
+                    { key: 'C', text: 'Phép nhân thường có độ trễ xử lý lớn hơn phép cộng hoặc dịch bit' },
+                    { key: 'D', text: 'Phép nhân làm tăng độ dài mã và gây khó hiểu cho người đọc chương trình' }
+                ],
+                correct: ['C'],
+                explanation: 'Phép nhân tốn nhiều chu kỳ CPU hơn phép cộng/dịch bit, nên trong vòng lặp nóng cần tránh nếu có thể thay thế.'
+            },
+            {
+                id: 11, section: 'I', type: 'single',
+                question: 'Đối với một mảng có một triệu phần tử và giá trị các phần tử giới hạn từ 0 đến 10, thuật toán nào sau đây sẽ cho hiệu năng tốt nhất nhờ tận dụng đặc tính của dữ liệu?',
+                options: [
+                    { key: 'A', text: 'Thuật toán sắp xếp chọn có độ phức tạp ổn định và dễ hiện thực' },
+                    { key: 'B', text: 'Thuật toán sắp xếp nhanh thường được dùng với mảng lớn và đa dạng giá trị' },
+                    { key: 'C', text: 'Thuật toán sắp xếp nổi bọt đơn giản nhưng kém hiệu quả với dữ liệu lớn' },
+                    { key: 'D', text: 'Thuật toán đếm tận dụng giới hạn giá trị để xử lý nhanh hơn đáng kể' }
+                ],
+                correct: ['D'],
+                explanation: 'Counting sort tận dụng miền giá trị nhỏ (0..10) để đạt O(n) — nhanh hơn hẳn các thuật toán so sánh.'
+            },
+            {
+                id: 12, section: 'I', type: 'single',
+                question: 'Nếu áp dụng thuật toán đếm vào bài toán sắp xếp mảng một triệu phần tử có giá trị từ 0 đến 10, độ phức tạp tính toán là gì?',
+                options: [
+                    { key: 'A', text: 'Độ phức tạp O(n) nhờ chỉ cần duyệt qua từng phần tử đúng một lần duy nhất' },
+                    { key: 'B', text: 'Độ phức tạp O(nlogn) đặc trưng cho các thuật toán tối ưu hóa trung bình' },
+                    { key: 'C', text: 'Độ phức tạp O(n²) thường gặp ở các thuật toán đơn giản nhưng không hiệu quả' },
+                    { key: 'D', text: 'Độ phức tạp O(1) do thuật toán hoạt động không phụ thuộc vào đầu vào' }
+                ],
+                correct: ['A'],
+                explanation: 'Counting sort có độ phức tạp O(n + k), với k nhỏ (11 giá trị) thì coi như O(n).'
+            },
+
+            // ===== PHẦN 2: TRẮC NGHIỆM NHIỀU ĐÁP ÁN (3 CÂU) =====
+            {
+                id: 13, section: 'II', type: 'multi', maxSelect: 2,
+                question: 'Khi thực hiện tối ưu mã nguồn để cải thiện hiệu suất thực thi, đâu là hai kỹ thuật phổ biến mà lập trình viên nên áp dụng tại những đoạn mã được xác định là "điểm nóng"? (Chọn 2 phương án đúng nhất)',
+                options: [
+                    { key: 'A', text: 'Tăng số vòng lặp lên để đảm bảo toàn bộ dữ liệu được xử lý kỹ lưỡng hơn' },
+                    { key: 'B', text: 'Đặt toàn bộ đoạn mã vào một hàm đệ quy để dễ quản lý logic và bộ nhớ' },
+                    { key: 'C', text: 'Viết lại các đoạn mã trong vòng lặp thành lệnh tuần tự nếu số lần lặp nhỏ' },
+                    { key: 'D', text: 'Gộp các biểu thức có giá trị lặp lại thành một biến tạm để tránh tính lại nhiều lần' }
+                ],
+                correct: ['C', 'D'],
+                explanation: 'C — Loop unrolling cho vòng lặp ngắn; D — Common subexpression elimination tránh tính lại biểu thức.'
+            },
+            {
+                id: 14, section: 'II', type: 'multi', maxSelect: 2,
+                question: 'Trong các kỹ thuật tối ưu bộ nhớ khi lưu trữ dữ liệu, đâu là hai giải pháp được sử dụng phổ biến nhất trong thực tế để giúp giảm thiểu dung lượng sử dụng nhưng vẫn đảm bảo hiệu quả truy cập? (Chọn 2 phương án đúng nhất)',
+                options: [
+                    { key: 'A', text: 'Áp dụng các kỹ thuật nén dữ liệu và giải nén khi cần sử dụng thông tin' },
+                    { key: 'B', text: 'Lưu toàn bộ dữ liệu vào bộ nhớ RAM để giảm thời gian truy cập đĩa' },
+                    { key: 'C', text: 'Sử dụng cấu trúc dữ liệu hai chiều đầy đủ để tiện cho việc quản lý' },
+                    { key: 'D', text: 'Tính toán lại các giá trị khi cần thay vì lưu trữ toàn bộ dữ liệu tạm' }
+                ],
+                correct: ['A', 'D'],
+                explanation: 'A — Nén dữ liệu; D — Tính lại khi cần thay vì lưu trữ tạm. Đây là hai giải pháp giảm dung lượng phổ biến.'
+            },
+            {
+                id: 15, section: 'II', type: 'multi', maxSelect: 3,
+                question: 'Ngôn ngữ lập trình thế hệ thứ tư (4GL) được thiết kế để tăng hiệu suất phát triển và đơn giản hóa quá trình xây dựng phần mềm. Những đặc điểm nào dưới đây là tiêu biểu cho 4GL so với các thế hệ ngôn ngữ trước đó? (Chọn 3 đáp án đúng)',
+                options: [
+                    { key: 'A', text: 'Tập trung vào việc phát triển ứng dụng nhanh chóng, nhất là trong lĩnh vực kinh doanh.' },
+                    { key: 'B', text: 'Cung cấp cú pháp gần với ngôn ngữ tự nhiên, giúp lập trình viên dễ tiếp cận hơn.' },
+                    { key: 'C', text: 'Tăng cường hiệu suất hệ điều hành thông qua tối ưu hóa trình biên dịch.' },
+                    { key: 'D', text: 'Hỗ trợ các công cụ tích hợp sẵn cho truy vấn, xử lý và báo cáo dữ liệu.' },
+                    { key: 'E', text: 'Cho phép truy cập trực tiếp vào phần cứng để điều khiển thiết bị hiệu quả hơn.' }
+                ],
+                correct: ['A', 'B', 'D'],
+                explanation: 'A, B, D là đặc điểm của 4GL. C và E sai — 4GL không nhắm tối ưu hệ điều hành hay truy cập phần cứng trực tiếp.'
+            },
+
+            // ===== PHẦN 3: ĐÚNG/SAI (4 NHÓM) =====
+            {
+                id: 16, section: 'III', type: 'truefalse',
+                question: 'Hãy đánh giá các phát biểu sau về Ảnh hưởng của thuật toán và cấu trúc dữ liệu đến hiệu suất chương trình là Đúng hoặc Sai:',
+                statements: [
+                    { text: 'Cấu trúc dữ liệu không liên quan đến hiệu suất chương trình, miễn là thuật toán đã tối ưu.', correct: 'Sai' },
+                    { text: 'Việc lựa chọn thuật toán phù hợp với bài toán có thể giúp giảm đáng kể thời gian xử lý dữ liệu.', correct: 'Đúng' },
+                    { text: 'Thuật toán tốt vẫn có thể bị hạn chế nếu cấu trúc dữ liệu không phù hợp với kiểu truy xuất.', correct: 'Đúng' },
+                    { text: 'Chỉ cần lựa chọn ngôn ngữ lập trình hiện đại là đủ để đảm bảo hiệu suất chương trình.', correct: 'Sai' }
+                ],
+                explanation: '(1) Sai — cấu trúc dữ liệu ảnh hưởng lớn đến hiệu suất. (2) Đúng. (3) Đúng. (4) Sai — ngôn ngữ hiện đại không đủ đảm bảo hiệu suất.'
+            },
+            {
+                id: 17, section: 'III', type: 'truefalse',
+                question: 'Hãy đánh dấu mỗi phát biểu về Tinh chỉnh mã nguồn tại điểm nóng chương trình là Đúng hay Sai:',
+                statements: [
+                    { text: 'Tinh chỉnh mã nguồn nên được thực hiện càng sớm càng tốt trong toàn bộ chương trình.', correct: 'Sai' },
+                    { text: 'Nếu một biểu thức xuất hiện nhiều lần và tốn thời gian tính toán, nên gộp lại để tránh lặp lại phép tính.', correct: 'Đúng' },
+                    { text: 'Tinh chỉnh mã nguồn nên ưu tiên thực hiện ở những đoạn mã chiếm nhiều tài nguyên khi chạy.', correct: 'Đúng' },
+                    { text: 'Phép nhân nên được giữ nguyên bên trong vòng lặp để tránh phát sinh sai số trong tính toán.', correct: 'Sai' }
+                ],
+                explanation: '(1) Sai — nên tập trung vào điểm nóng, không tinh chỉnh tràn lan. (2) Đúng. (3) Đúng. (4) Sai — nên đưa phép nhân ra ngoài nếu được.'
+            },
+            {
+                id: 18, section: 'III', type: 'truefalse',
+                question: 'Hãy xác định từng phát biểu dưới đây về Ngôn ngữ lập trình thế hệ thứ tư (4GL) là Đúng hay Sai:',
+                statements: [
+                    { text: '4GL không thể dùng trong các ứng dụng liên quan đến cơ sở dữ liệu vì quá trừu tượng.', correct: 'Sai' },
+                    { text: '4GL thường được sử dụng trong phát triển hệ điều hành và trình điều khiển phần cứng.', correct: 'Sai' },
+                    { text: 'SQL và MATLAB là hai ví dụ tiêu biểu của ngôn ngữ lập trình thế hệ thứ tư.', correct: 'Đúng' },
+                    { text: 'Ngôn ngữ lập trình 4GL có cú pháp gần gũi với ngôn ngữ tự nhiên, dễ học và dễ sử dụng.', correct: 'Đúng' }
+                ],
+                explanation: '(1) Sai — 4GL rất mạnh với CSDL. (2) Sai — 4GL không dùng cho OS/driver. (3) Đúng. (4) Đúng.'
+            },
+            {
+                id: 19, section: 'III', type: 'truefalse',
+                question: 'Hãy đánh giá mức độ chính xác của các phát biểu sau về Chiến lược tối ưu vòng lặp và biểu thức là Đúng hay Sai:',
+                statements: [
+                    { text: 'Việc viết lại vòng lặp thành lệnh tuần tự chỉ phù hợp với những đoạn mã lặp lại hàng trăm lần.', correct: 'Sai' },
+                    { text: 'Nếu một phép tính trong vòng lặp không thay đổi theo từng lần lặp, nên đưa ra ngoài vòng lặp.', correct: 'Đúng' },
+                    { text: 'Phép toán như sqrt(...) nên được thực hiện lại mỗi lần sử dụng để tránh lỗi do giá trị cũ.', correct: 'Sai' },
+                    { text: 'Khi số lần lặp nhỏ, việc thay vòng lặp bằng lệnh tuần tự giúp giảm chi phí thực thi.', correct: 'Đúng' }
+                ],
+                explanation: '(1) Sai — unrolling hiệu quả khi số lần lặp NHỎ, không phải hàng trăm. (2) Đúng. (3) Sai — nên cache lại. (4) Đúng.'
+            },
+
+            // ===== PHẦN 4: GHÉP NỐI (1 CÂU) =====
+            {
+                id: 20, section: 'IV', type: 'matching',
+                question: 'Ghép chiến lược tối ưu với mục tiêu tương ứng trong cải tiến hiệu suất chương trình: Kéo mỗi chiến lược hoặc kỹ thuật sang mục tiêu mà nó phục vụ',
+                tags: [
+                    '(1) Đưa các phép toán cố định ra ngoài để giảm số lần tính toán trong lặp',
+                    '(2) Rút gọn mã nguồn ở các vòng lặp đơn giản để tăng tốc độ xử lý và tránh nhảy lệnh',
+                    '(3) Tối ưu sâu hơn về hiệu suất bằng cách sử dụng đặc tính phần cứng hoặc trình biên dịch',
+                    '(4) Tránh việc tính toán lại các giá trị không thay đổi nhằm giảm thời gian xử lý'
+                ],
+                items: [
+                    { label: 'Gom biểu thức lặp lại', mode: 'single', correct: ['(4) Tránh việc tính toán lại các giá trị không thay đổi nhằm giảm thời gian xử lý'] },
+                    { label: 'Loại bỏ vòng lặp ngắn', mode: 'single', correct: ['(2) Rút gọn mã nguồn ở các vòng lặp đơn giản để tăng tốc độ xử lý và tránh nhảy lệnh'] },
+                    { label: 'Viết lại bằng ngôn ngữ cấp thấp', mode: 'single', correct: ['(3) Tối ưu sâu hơn về hiệu suất bằng cách sử dụng đặc tính phần cứng hoặc trình biên dịch'] },
+                    { label: 'Tách phép toán khỏi vòng lặp', mode: 'single', correct: ['(1) Đưa các phép toán cố định ra ngoài để giảm số lần tính toán trong lặp'] }
+                ],
+                explanation: 'Gom biểu thức lặp lại → (4); Loại bỏ vòng lặp ngắn → (2); Viết lại ngôn ngữ cấp thấp → (3); Tách phép toán khỏi vòng lặp → (1).'
+            }
+        ];
+
+        const TOPIC_META = {
+            all:  {
+                name: 'Tất cả (Bài 6, 7, 8)',
+                short: 'Tổng hợp',
+                mobileHeaderTitle: 'PPLLT 6·7·8',
+                headerTitle: 'Ôn tập Tổng hợp PPLLT (Bài 6, 7, 8)',
+                footerTitle: 'TỔNG HỢP PPLLT (6·7·8)',
+                footerSubtitle: 'Phong cách • Phân loại lỗi • Tối ưu hóa',
+                minutes: 70,
+                badgeCls: 'bg-blue-100 text-blue-800'
+            },
+            bai6: {
+                name: 'Bài 6: Phong cách lập trình',
+                short: 'Bài 6: Phong cách LT',
+                mobileHeaderTitle: 'Bài 6 · PPLLT',
+                headerTitle: 'Bài 6 — Phong cách lập trình (Biểu thức, Chú thích, Ẩn thông tin)',
+                footerTitle: 'BÀI 6: PHONG CÁCH LẬP TRÌNH',
+                footerSubtitle: 'Biểu thức • Chú thích • Ẩn thông tin',
+                minutes: 15,
+                badgeCls: 'bg-sky-100 text-sky-800'
+            },
+            bai7: {
+                name: 'Bài 7: Phân loại lỗi phần mềm',
+                short: 'Bài 7: Phân loại lỗi',
+                mobileHeaderTitle: 'Bài 7 · PPLLT',
+                headerTitle: 'Bài 7 — Phân loại lỗi trong phát triển phần mềm',
+                footerTitle: 'BÀI 7: PHÂN LOẠI LỖI PHẦN MỀM',
+                footerSubtitle: 'Thiết kế • Yêu cầu • Hiệu ứng phụ',
+                minutes: 25,
+                badgeCls: 'bg-emerald-100 text-emerald-800'
+            },
+            bai8: {
+                name: 'Bài 8: Tối ưu hóa & 4GL',
+                short: 'Bài 8: Tối ưu hóa & 4GL',
+                mobileHeaderTitle: 'Bài 8 · PPLLT',
+                headerTitle: 'Bài 8 — Tối ưu hóa chương trình & 4GL (ASP6)',
+                footerTitle: 'BÀI 8: TỐI ƯU HÓA CHƯƠNG TRÌNH',
+                footerSubtitle: '4GL · Cấu trúc dữ liệu · Hiệu năng',
+                minutes: 30,
+                badgeCls: 'bg-violet-100 text-violet-800'
+            }
+        };
+
+        function buildMergedQuestions() {
+            let nextId = 1;
+            const mergePart = (arr, topicKey) => arr.map(q => {
+                const clone = JSON.parse(JSON.stringify(q));
+                clone.origId = clone.id;
+                clone.id = nextId++;
+                clone.topic = topicKey;
+                // Loại bỏ tiền tố "Câu 14: " trùng lặp trong đề gốc Bài 7 để hiển thị gọn khi gộp
+                clone.question = clone.question.replace(/^Câu\s+\d+\s*:\s*/i, '');
+                return clone;
+            });
+            return [
+                ...mergePart(RAW_BAI6, 'bai6'),
+                ...mergePart(RAW_BAI7, 'bai7'),
+                ...mergePart(RAW_BAI8, 'bai8')
+            ];
+        }
+
+        const ALL_ORIGINAL_QUESTIONS = buildMergedQuestions();
+
+        // ================== STATE ==================
+        let activeTopic = 'all';
+        let questions = [];
+        let currentIndex = 0;
+        let viewMode = 'single';
+        let userAnswers = {};
+        let reviewFlags = {};
+        let checkedQuestions = {};
+        let isSubmitted = false;
+        let timerSeconds = 70 * 60;
+        let timerInterval = null;
+
+        function getBaseQuestionsForTopic(topic) {
+            const list = topic === 'all'
+                ? ALL_ORIGINAL_QUESTIONS
+                : ALL_ORIGINAL_QUESTIONS.filter(q => q.topic === topic);
+            return JSON.parse(JSON.stringify(list));
+        }
+
+        function normalizeFill(s) {
+            if (!s && s !== 0) return '';
+            return String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function isQuestionAnswered(q) {
+            const ans = userAnswers[q.id];
+            if (!ans) return false;
+            if (q.type === 'fill') {
+                return Array.isArray(ans) && ans.length === q.blanks.length && ans.every(s => s && String(s).trim().length > 0);
+            }
+            if (q.type === 'matching') {
+                return Array.isArray(ans) && ans.length === q.items.length && ans.every(a => Array.isArray(a) && a.length > 0);
+            }
+            if (q.type === 'truefalse') {
+                return Array.isArray(ans) && ans.length === q.statements.length && ans.every(v => v);
+            }
+            return Array.isArray(ans) && ans.length > 0;
+        }
+
+        function isQuestionCorrect(q) {
+            const ans = userAnswers[q.id];
+            if (!ans) return false;
+            if (q.type === 'single') {
+                return Array.isArray(ans) && ans.length === 1 && ans[0] === q.correct[0];
+            }
+            if (q.type === 'multi') {
+                if (!Array.isArray(ans) || ans.length !== q.correct.length) return false;
+                const su = [...ans].sort(), sc = [...q.correct].sort();
+                return su.every((v, i) => v === sc[i]);
+            }
+            if (q.type === 'truefalse') {
+                if (!Array.isArray(ans) || ans.length !== q.statements.length) return false;
+                return q.statements.every((st, i) => ans[i] === st.correct);
+            }
+            if (q.type === 'matching') {
+                if (!Array.isArray(ans) || ans.length !== q.items.length) return false;
+                return q.items.every((item, i) => {
+                    const us = Array.isArray(ans[i]) ? ans[i] : [];
+                    if (item.mode === 'single') {
+                        return us.length === 1 && item.correct.includes(us[0]);
+                    }
+                    if (us.length !== item.correct.length) return false;
+                    const su = [...us].sort(), sc = [...item.correct].sort();
+                    return su.every((v, j) => v === sc[j]);
+                });
+            }
+            if (q.type === 'fill') {
+                if (!Array.isArray(ans) || ans.length !== q.blanks.length) return false;
+                return q.blanks.every((b, i) => b.accept.some(a => normalizeFill(a) === normalizeFill(ans[i] || '')));
+            }
+            return false;
+        }
+
+        function hasAnyProgress() {
+            return questions.some(q => {
+                const ans = userAnswers[q.id];
+                if (!Array.isArray(ans) || ans.length === 0) return false;
+                if (q.type === 'fill') return ans.some(s => s && String(s).trim().length > 0);
+                if (q.type === 'matching') return ans.some(a => Array.isArray(a) && a.length > 0);
+                if (q.type === 'truefalse') return ans.some(v => !!v);
+                return ans.length > 0;
+            });
+        }
+
+        function toggleMobileMenu(forceState) {
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const btn = document.getElementById('mobileMenuBtn');
+            const iconOpen = document.getElementById('mobileMenuIconOpen');
+            const iconClose = document.getElementById('mobileMenuIconClose');
+            if (!drawer || !btn) return;
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !shouldOpen);
+            btn.setAttribute('aria-expanded', String(shouldOpen));
+            iconOpen.classList.toggle('hidden', shouldOpen);
+            iconClose.classList.toggle('hidden', !shouldOpen);
+        }
+
+        function initApp() {
+            questions = getBaseQuestionsForTopic(activeTopic);
+            updateTopicChrome();
+            startTimer();
+            renderAll(true);
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea') return;
+                if (viewMode === 'single') {
+                    if (e.key === 'ArrowRight') nextQuestion();
+                    if (e.key === 'ArrowLeft') prevQuestion();
+                }
+                if (e.key === 'Escape') {
+                    toggleGridModal(false);
+                    toggleMobileMenu(false);
+                }
+            });
+        }
+
+        function selectTopic(topic) {
+            if (topic === activeTopic) return;
+            if (hasAnyProgress() && !isSubmitted) {
+                if (!confirm('Chuyển chủ đề sẽ đặt lại bài làm hiện tại. Bạn có chắc muốn tiếp tục?')) return;
+            }
+            activeTopic = topic;
+            toggleMobileMenu(false);
+            updateTopicChrome();
+            resetQuiz(false);
+            const activeTab = document.querySelector(`.topic-tab[data-topic="${topic}"]`);
+            if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+
+        function updateTopicChrome() {
+            const meta = TOPIC_META[activeTopic];
+            const total = activeTopic === 'all'
+                ? ALL_ORIGINAL_QUESTIONS.length
+                : ALL_ORIGINAL_QUESTIONS.filter(q => q.topic === activeTopic).length;
+
+            document.getElementById('headerTitle').textContent = meta.headerTitle;
+            document.getElementById('headerTitleShort').textContent = meta.mobileHeaderTitle;
+            document.getElementById('footerTitle').textContent = meta.footerTitle;
+            document.getElementById('footerSubtitle').textContent = meta.footerSubtitle;
+            document.getElementById('footerCount').textContent = activeTopic === 'all' ? `${total} câu tổng hợp` : `${total} câu · ${meta.short}`;
+            document.getElementById('btnModeAll').textContent = `Xem toàn bộ ${total} câu`;
+            document.getElementById('btnModeAllMobile').textContent = `Xem tất cả (${total})`;
+            document.getElementById('btnScoreViewAll').textContent = `Xem tất cả (${total} câu)`;
+
+            document.querySelectorAll('.topic-tab').forEach(btn => {
+                const isActive = btn.dataset.topic === activeTopic;
+                btn.className = isActive
+                    ? 'topic-tab shrink-0 min-h-[34px] px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-full border transition bg-blue-700 text-white border-blue-700'
+                    : 'topic-tab shrink-0 min-h-[34px] px-2.5 sm:px-3 py-1 text-xs font-medium rounded-full border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+            });
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerSeconds = TOPIC_META[activeTopic].minutes * 60;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                if (isSubmitted) return;
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerUI();
+                } else {
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const s = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+
+        function updateProgressUI() {
+            const answered = questions.filter(isQuestionAnswered).length;
+            const flagged = questions.filter(q => !!reviewFlags[q.id]).length;
+            document.getElementById('progressAnswered').textContent = `${answered}/${questions.length}`;
+            document.getElementById('progressFlagged').textContent = String(flagged);
+        }
+
+        // ================== HANDLERS ==================
+        function handleSingleSelect(qId, key) {
+            if (isSubmitted) return;
+            userAnswers[qId] = [key];
+            renderAll();
+        }
+
+        function handleMultiSelect(qId, key) {
+            if (isSubmitted) return;
+            const q = questions.find(x => x.id === qId);
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = [];
+            const i = userAnswers[qId].indexOf(key);
+            if (i > -1) {
+                userAnswers[qId].splice(i, 1);
+            } else {
+                if (q.maxSelect && userAnswers[qId].length >= q.maxSelect) {
+                    userAnswers[qId].shift();
+                }
+                userAnswers[qId].push(key);
+            }
+            renderAll();
+        }
+
+        function handleTFSelect(qId, stmtIdx, value) {
+            if (isSubmitted) return;
+            const q = questions.find(x => x.id === qId);
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = new Array(q.statements.length).fill(null);
+            userAnswers[qId][stmtIdx] = value;
+            renderAll();
+        }
+
+        function handleMatchingSelect(qId, itemIdx, tag) {
+            if (isSubmitted) return;
+            const q = questions.find(x => x.id === qId);
+            const item = q.items[itemIdx];
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = q.items.map(() => []);
+            if (item.mode === 'single') {
+                userAnswers[qId][itemIdx] = [tag];
+            } else {
+                const arr = userAnswers[qId][itemIdx];
+                const i = arr.indexOf(tag);
+                if (i > -1) arr.splice(i, 1);
+                else arr.push(tag);
+            }
+            renderAll();
+        }
+
+        function handleFillInput(qId, blankIdx, value) {
+            if (isSubmitted) return;
+            const q = questions.find(x => x.id === qId);
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = new Array(q.blanks.length).fill('');
+            userAnswers[qId][blankIdx] = value;
+            renderPagination();
+            updateProgressUI();
+        }
+
+        function toggleReviewFlag(qId) {
+            reviewFlags[qId] = !reviewFlags[qId];
+            renderAll();
+        }
+
+        function toggleCheckQuestion(qId) {
+            if (isSubmitted) return;
+            checkedQuestions[qId] = !checkedQuestions[qId];
+            renderAll();
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const bS = document.getElementById('btnModeSingle');
+            const bA = document.getElementById('btnModeAll');
+            const bSM = document.getElementById('btnModeSingleMobile');
+            const bAM = document.getElementById('btnModeAllMobile');
+            if (mode === 'single') {
+                bS.className = 'pressable px-3 py-1.5 text-xs font-medium rounded-md bg-blue-700 text-white';
+                bA.className = 'pressable px-3 py-1.5 text-xs font-medium rounded-md text-slate-700 hover:text-slate-900';
+                bSM.className = 'pressable min-h-[42px] px-3 py-2 text-xs font-semibold rounded-lg bg-blue-700 text-white';
+                bAM.className = 'pressable min-h-[42px] px-3 py-2 text-xs font-medium rounded-lg text-slate-700';
+            } else {
+                bA.className = 'pressable px-3 py-1.5 text-xs font-medium rounded-md bg-blue-700 text-white';
+                bS.className = 'pressable px-3 py-1.5 text-xs font-medium rounded-md text-slate-700 hover:text-slate-900';
+                bAM.className = 'pressable min-h-[42px] px-3 py-2 text-xs font-semibold rounded-lg bg-blue-700 text-white';
+                bSM.className = 'pressable min-h-[42px] px-3 py-2 text-xs font-medium rounded-lg text-slate-700';
+            }
+            renderAll();
+        }
+
+        function goToQuestion(idx) {
+            currentIndex = idx;
+            toggleGridModal(false);
+            toggleMobileMenu(false);
+            renderAll(true);
+            if (viewMode === 'all') {
+                const el = document.getElementById(`question-card-${questions[idx].id}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevQuestion() { if (currentIndex > 0) goToQuestion(currentIndex - 1); }
+        function nextQuestion() { if (currentIndex < questions.length - 1) goToQuestion(currentIndex + 1); }
+
+        function toggleGridModal(show) {
+            const modal = document.getElementById('gridModal');
+            if (show) {
+                toggleMobileMenu(false);
+                renderGridModal();
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function resetQuiz(shuffle = false) {
+            userAnswers = {};
+            reviewFlags = {};
+            checkedQuestions = {};
+            isSubmitted = false;
+            currentIndex = 0;
+            document.getElementById('scoreBanner').classList.add('hidden');
+            questions = getBaseQuestionsForTopic(activeTopic);
+
+            if (shuffle) {
+                for (let i = questions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [questions[i], questions[j]] = [questions[j], questions[i]];
+                }
+                const keys = ['A', 'B', 'C', 'D', 'E', 'F'];
+                questions.forEach(q => {
+                    if ((q.type === 'single' || q.type === 'multi') && q.options && q.options.length > 0) {
+                        q.options.forEach(o => { o._isCorrect = q.correct.includes(o.key); });
+                        for (let k = q.options.length - 1; k > 0; k--) {
+                            const r = Math.floor(Math.random() * (k + 1));
+                            [q.options[k], q.options[r]] = [q.options[r], q.options[k]];
+                        }
+                        q.correct = [];
+                        q.options.forEach((o, idx) => {
+                            o.key = keys[idx];
+                            if (o._isCorrect) q.correct.push(o.key);
+                            delete o._isCorrect;
+                        });
+                    }
+                    if (q.type === 'truefalse' && q.statements) {
+                        for (let k = q.statements.length - 1; k > 0; k--) {
+                            const r = Math.floor(Math.random() * (k + 1));
+                            [q.statements[k], q.statements[r]] = [q.statements[r], q.statements[k]];
+                        }
+                    }
+                    if (q.type === 'matching' && q.tags) {
+                        for (let k = q.tags.length - 1; k > 0; k--) {
+                            const r = Math.floor(Math.random() * (k + 1));
+                            [q.tags[k], q.tags[r]] = [q.tags[r], q.tags[k]];
+                        }
+                    }
+                });
+            }
+            startTimer();
+            renderAll(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function shuffleAndRestart() { resetQuiz(true); }
+
+        function submitQuiz() {
+            isSubmitted = true;
+            toggleMobileMenu(false);
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            let correctCount = 0;
+            questions.forEach(q => { if (isQuestionCorrect(q)) correctCount++; });
+            const total = questions.length;
+            const score10 = ((correctCount / total) * 10).toFixed(2).replace(/\.00$/, '');
+            const percent = Math.round((correctCount / total) * 100);
+            document.getElementById('scorePoint').textContent = score10;
+            document.getElementById('scoreDetailText').textContent = `Bạn trả lời đúng ${correctCount}/${total} câu (${percent}%)`;
+            const badge = document.getElementById('scoreBadge');
+            if (correctCount >= total * 0.8) badge.className = 'w-16 h-16 rounded-full bg-green-600 text-white flex flex-col items-center justify-center font-bold shadow shrink-0 tabular-nums';
+            else if (correctCount >= total * 0.5) badge.className = 'w-16 h-16 rounded-full bg-amber-500 text-white flex flex-col items-center justify-center font-bold shadow shrink-0 tabular-nums';
+            else badge.className = 'w-16 h-16 rounded-full bg-red-600 text-white flex flex-col items-center justify-center font-bold shadow shrink-0 tabular-nums';
+
+            const breakdownEl = document.getElementById('topicBreakdown');
+            if (activeTopic === 'all') {
+                const parts = ['bai6', 'bai7', 'bai8'].map(tk => {
+                    const subset = questions.filter(q => q.topic === tk);
+                    const ok = subset.filter(isQuestionCorrect).length;
+                    const pct = Math.round((ok / subset.length) * 100);
+                    return `<div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-700">${TOPIC_META[tk].short}</span>
+                        <span class="font-bold ${pct >= 80 ? 'text-green-700' : pct >= 50 ? 'text-amber-600' : 'text-red-600'}">${ok}/${subset.length} (${pct}%)</span>
+                    </div>`;
+                });
+                breakdownEl.innerHTML = parts.join('');
+                breakdownEl.classList.remove('hidden');
+            } else {
+                breakdownEl.classList.add('hidden');
+            }
+
+            document.getElementById('scoreBanner').classList.remove('hidden');
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================== RENDER ==================
+        function renderOptionsBody(q, isGraded) {
+            const sel = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+            const inputType = q.type === 'single' ? 'radio' : 'checkbox';
+            const inputClass = q.type === 'single' ? 'exam-radio' : 'exam-checkbox';
+            let html = `<div class="grid grid-cols-1 gap-2.5 sm:gap-3">`;
+            q.options.forEach(opt => {
+                const checked = sel.includes(opt.key);
+                const isCorr = q.correct.includes(opt.key);
+                let cls = checked ? 'selected-box' : '';
+                let badge = '';
+                if (isGraded) {
+                    cls += ' graded-box';
+                    if (checked && isCorr) { cls += ' correct-answer'; badge = `<span class="ml-auto text-xs font-bold text-green-700 shrink-0 pl-2">✓ Đúng</span>`; }
+                    else if (checked && !isCorr) { cls += ' wrong-Selection'; badge = `<span class="ml-auto text-xs font-bold text-red-600 shrink-0 pl-2">✕ Sai</span>`; }
+                    else if (!checked && isCorr) { cls += ' missed-correct'; badge = `<span class="ml-auto text-xs font-bold text-green-700 shrink-0 pl-2">Đáp án đúng</span>`; }
+                }
+                const handler = q.type === 'single' ? `handleSingleSelect(${q.id}, '${opt.key}')` : `handleMultiSelect(${q.id}, '${opt.key}')`;
+                html += `<div onclick="${handler}" role="${inputType}" aria-checked="${checked}" class="option-box ${cls} w-full flex items-start gap-3 bg-white border border-slate-300 rounded-xl px-3.5 py-3 min-h-[48px] cursor-pointer"><input type="${inputType}" name="q_${q.id}" ${checked ? 'checked' : ''} ${isSubmitted ? 'disabled' : ''} onclick="event.stopPropagation(); ${handler}" class="${inputClass} mt-0.5"><span class="text-sm font-bold text-slate-600 shrink-0 pt-0.5">${opt.key}.</span><div class="text-[15px] sm:text-sm text-slate-800 leading-relaxed flex-grow">${opt.text}</div>${badge}</div>`;
+            });
+            html += `</div>`;
+            if (q.type === 'multi' && q.maxSelect) {
+                html += `<div class="mt-3 text-xs text-blue-700 font-semibold tabular-nums">Đã chọn ${sel.length}/${q.maxSelect} đáp án</div>`;
+            }
+            return html;
+        }
+
+        function renderTFBody(q, isGraded) {
+            let html = `<div class="divide-y divide-slate-200">`;
+            q.statements.forEach((st, idx) => {
+                const uval = (userAnswers[q.id] && userAnswers[q.id][idx]) || null;
+                const ok = uval === st.correct;
+                html += `<div class="py-3.5 first:pt-0 last:pb-0">
+                    <div class="text-[15px] sm:text-sm text-slate-800 mb-2.5 font-medium leading-relaxed">${idx + 1}. ${st.text}</div>
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">`;
+                ['Đúng', 'Sai'].forEach(opt => {
+                    const chk = uval === opt;
+                    let lc = 'control-btn pressable inline-flex items-center justify-center sm:justify-start gap-2 cursor-pointer min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-xl sm:rounded-lg border text-sm transition ';
+                    if (isGraded) {
+                        if (opt === st.correct) lc += 'border-green-600 bg-green-50 text-green-800 font-semibold';
+                        else if (chk && opt !== st.correct) lc += 'border-red-600 bg-red-50 text-red-700';
+                        else lc += 'border-slate-300 bg-white text-slate-600';
+                    } else {
+                        lc += chk ? 'border-blue-600 bg-blue-50 text-blue-800 font-semibold' : 'border-slate-300 bg-white text-slate-700 hover:border-blue-300';
+                    }
+                    html += `<label class="${lc}"><input type="radio" name="tf_${q.id}_${idx}" ${chk ? 'checked' : ''} ${isSubmitted ? 'disabled' : ''} onchange="handleTFSelect(${q.id}, ${idx}, '${opt}')" class="exam-radio"><span>${opt}</span></label>`;
+                });
+                if (isGraded) html += `<span class="col-span-2 sm:col-span-1 sm:ml-auto text-xs font-bold ${ok ? 'text-green-700' : 'text-red-600'}">${ok ? '✓ Chính xác' : '✕ Sai (Đáp án: ' + st.correct + ')'}</span>`;
+                html += `</div></div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderMatchingBody(q, isGraded) {
+            const useListLayout = q.tags.some(t => t.length > 60);
+            let html = `<div class="divide-y divide-slate-200">`;
+            q.items.forEach((item, itemIdx) => {
+                const usel = (userAnswers[q.id] && userAnswers[q.id][itemIdx]) || [];
+                const isMulti = item.mode === 'multi';
+                html += `<div class="py-4 first:pt-0 last:pb-0">
+                    <div class="text-[15px] sm:text-sm font-semibold text-slate-900 mb-2.5 leading-snug">${item.label}${isMulti ? ` <span class="text-xs font-normal text-slate-500">(chọn ${item.correct.length} thành phần)</span>` : ''}</div>
+                    <div class="${useListLayout ? 'flex flex-col gap-2' : 'flex flex-col sm:flex-row sm:flex-wrap gap-2'}">`;
+                q.tags.forEach(tag => {
+                    const sel = usel.includes(tag);
+                    const isCorr = item.correct.includes(tag);
+                    let cls = useListLayout
+                        ? 'pressable w-full text-left px-3.5 py-2.5 min-h-[44px] sm:min-h-[38px] text-[13px] sm:text-xs leading-snug rounded-xl sm:rounded-lg border flex items-start gap-2 '
+                        : 'pressable w-full sm:w-auto text-left sm:text-center px-3.5 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-[34px] text-[13px] sm:text-xs leading-snug rounded-xl sm:rounded-full border flex items-center sm:inline-flex gap-2 ';
+                    if (isGraded) {
+                        if (sel && isCorr) cls += 'bg-green-600 text-white border-green-700 font-medium';
+                        else if (sel && !isCorr) cls += 'bg-red-600 text-white border-red-700 font-medium';
+                        else if (!sel && isCorr) cls += 'bg-green-50 text-green-800 border-green-500 border-dashed font-medium';
+                        else cls += 'bg-slate-50 text-slate-500 border-slate-300';
+                    } else {
+                        cls += sel ? 'bg-blue-700 text-white border-blue-800 font-medium' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50 hover:border-blue-300 cursor-pointer';
+                    }
+                    const safeTag = tag
+                        .replace(/\\/g, '\\\\')
+                        .replace(/'/g, "\\'")
+                        .replace(/&/g, '&amp;')
+                        .replace(/"/g, '&quot;');
+                    const onclick = isGraded ? '' : `onclick="handleMatchingSelect(${q.id}, ${itemIdx}, '${safeTag}')"`;
+                    html += `<button type="button" ${onclick} class="${cls}">${sel ? '<span class="shrink-0">✓</span>' : ''}<span>${tag}</span></button>`;
+                });
+                html += `</div></div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderFillBody(q, isGraded) {
+            let html = `<div class="divide-y divide-slate-200">`;
+            q.blanks.forEach((blank, idx) => {
+                const uval = (userAnswers[q.id] && userAnswers[q.id][idx]) || '';
+                const isCorr = isGraded && blank.accept.some(a => normalizeFill(a) === normalizeFill(uval));
+                const safeVal = String(uval).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+                let inputCls = 'w-full px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm border rounded-xl sm:rounded-lg focus:outline-none focus:ring-2 ';
+                if (isGraded) inputCls += isCorr ? 'border-green-500 bg-green-50 ring-0' : 'border-red-500 bg-red-50 ring-0';
+                else inputCls += 'border-slate-300 bg-white focus:border-blue-500 focus:ring-blue-500/20';
+                const answerStr = blank.accept[0] + (blank.accept.length > 1 ? ' (hoặc ' + blank.accept.slice(1).join(' / ') + ')' : '');
+                const keyHint = idx === q.blanks.length - 1 ? 'done' : 'next';
+                html += `<div class="py-3.5 first:pt-0 last:pb-0">
+                    <div class="text-[15px] sm:text-sm text-slate-800 mb-2 font-medium leading-relaxed">${blank.prompt}</div>
+                    <input type="text" value="${safeVal}" ${isSubmitted ? 'disabled' : ''} enterkeyhint="${keyHint}" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleFillInput(${q.id}, ${idx}, this.value)" placeholder="Nhập đáp án..." class="${inputCls}">
+                    ${isGraded ? `<div class="text-xs mt-1.5 text-green-700 font-medium">${isCorr ? '✓ Chính xác' : 'Đáp án đúng: ' + answerStr}</div>` : ''}
+                </div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderQuestionCard(q, displayIndex) {
+            const isGraded = isSubmitted || checkedQuestions[q.id];
+            const isFlagged = !!reviewFlags[q.id];
+            const isCorrectNow = isQuestionCorrect(q);
+            let body = '';
+            if (q.type === 'single' || q.type === 'multi') body = renderOptionsBody(q, isGraded);
+            else if (q.type === 'truefalse') body = renderTFBody(q, isGraded);
+            else if (q.type === 'matching') body = renderMatchingBody(q, isGraded);
+            else if (q.type === 'fill') body = renderFillBody(q, isGraded);
+
+            let typeTag = '';
+            if (q.type === 'single') typeTag = `<span class="text-[11px] font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">CHỌN 1</span>`;
+            else if (q.type === 'multi') typeTag = `<span class="text-[11px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-md">CHỌN NHIỀU</span>`;
+            else if (q.type === 'truefalse') typeTag = `<span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">ĐÚNG/SAI</span>`;
+            else if (q.type === 'matching') typeTag = `<span class="text-[11px] font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded-md">GHÉP NỐI</span>`;
+            else if (q.type === 'fill') typeTag = `<span class="text-[11px] font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-md">ĐIỀN KHUYẾT</span>`;
+
+            const tMeta = TOPIC_META[q.topic];
+            const topicBadge = `<span class="text-[11px] font-bold ${tMeta.badgeCls} px-2 py-0.5 rounded-md"><span class="sm:hidden">B${q.topic.replace('bai', '')} · #${q.origId}</span><span class="hidden sm:inline">${tMeta.short} · Câu ${q.origId}</span></span>`;
+
+            return `<div id="question-card-${q.id}" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-32">
+                <div class="bg-slate-100/90 px-4 sm:px-5 py-3.5 border-b border-slate-200">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                            <span class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">Câu ${displayIndex + 1}/${questions.length}</span>
+                            ${topicBadge}
+                            ${typeTag}
+                        </div>
+                        <label class="control-btn pressable inline-flex items-center justify-center gap-1.5 min-h-[36px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-lg border cursor-pointer shrink-0 text-xs font-medium ${isFlagged ? 'bg-amber-50 border-amber-400 text-amber-800' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}">
+                            <input type="checkbox" ${isFlagged ? 'checked' : ''} onchange="toggleReviewFlag(${q.id})" class="sr-only">
+                            <svg class="w-3.5 h-3.5 ${isFlagged ? 'text-amber-500 fill-amber-500' : 'text-slate-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                            </svg>
+                            <span class="hidden sm:inline">${isFlagged ? 'Đã đánh dấu' : 'Xem lại câu này'}</span>
+                            <span class="sm:hidden">${isFlagged ? 'Đã lưu' : 'Xem lại'}</span>
+                        </label>
+                    </div>
+                    <h3 class="text-[16px] sm:text-[18px] font-semibold text-slate-900 leading-relaxed">${q.question}</h3>
+                </div>
+                <div class="p-4 sm:p-6 bg-white">
+                    ${body}
+                    <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5">
+                        ${!isSubmitted ? `<button type="button" onclick="toggleCheckQuestion(${q.id})" class="pressable inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] w-full sm:w-auto text-xs font-semibold px-4 sm:px-3.5 py-2 sm:py-1.5 rounded-xl sm:rounded-lg border ${isGraded ? 'bg-slate-200 text-slate-800 border-slate-300' : 'bg-white text-blue-700 border-blue-300 hover:bg-blue-50'}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            ${isGraded ? 'Ẩn đáp án câu này' : 'Kiểm tra đáp án câu này'}
+                        </button>` : `<span class="text-xs font-medium text-slate-500">Đã nộp bài — Đang hiển thị đáp án</span>`}
+                        ${isGraded ? `<span class="text-xs font-bold text-center sm:text-left px-3 py-1.5 sm:py-1 rounded-lg ${isCorrectNow ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700'}">${isCorrectNow ? '✓ Bạn đã trả lời chính xác' : '✕ Chưa chính xác / Chưa chọn'}</span>` : ''}
+                    </div>
+                    ${isGraded ? `<div class="mt-3 bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-lg p-3.5 text-[13px] sm:text-xs text-slate-700 leading-relaxed"><span class="font-bold text-blue-900">Giải thích: </span>${q.explanation}</div>` : ''}
+                </div>
+            </div>`;
+        }
+
+        function getPaginationButtonClass(q, idx) {
+            const isCur = idx === currentIndex && viewMode === 'single';
+            const answered = isQuestionAnswered(q);
+            const isGraded = isSubmitted || checkedQuestions[q.id];
+            if (isGraded) {
+                return isQuestionCorrect(q) ? 'bg-green-600 text-white font-bold' : 'bg-red-600 text-white font-bold';
+            }
+            if (isCur) return 'bg-[#002896] text-white font-bold ring-2 ring-blue-300';
+            if (answered) return 'bg-[#8ea4d2] text-white font-medium';
+            return 'bg-slate-200 text-slate-700 hover:bg-slate-300';
+        }
+
+        function renderPagination(shouldScroll = false) {
+            const container = document.getElementById('paginationContainer');
+            let html = '';
+            questions.forEach((q, idx) => {
+                const flagged = !!reviewFlags[q.id];
+                const cls = getPaginationButtonClass(q, idx);
+                html += `<button id="page-btn-${idx}" onclick="goToQuestion(${idx})" class="relative w-7 h-7 rounded-full text-xs flex items-center justify-center transition shrink-0 tabular-nums ${cls}" title="Câu ${idx + 1} (${TOPIC_META[q.topic].short} · Câu ${q.origId})">${idx + 1}${flagged ? `<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>` : ''}</button>`;
+            });
+            container.innerHTML = html;
+
+            const mobileInd = document.getElementById('mobilePageIndicator');
+            if (mobileInd) {
+                mobileInd.textContent = viewMode === 'single'
+                    ? `Câu ${currentIndex + 1}/${questions.length}`
+                    : `Bảng ${questions.length} câu`;
+            }
+
+            if (shouldScroll) {
+                const activeBtn = document.getElementById(`page-btn-${currentIndex}`);
+                if (activeBtn) {
+                    activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            }
+
+            const bP = document.getElementById('btnPrevQuestion');
+            const bN = document.getElementById('btnNextQuestion');
+            bP.disabled = (currentIndex === 0);
+            bN.disabled = (currentIndex === questions.length - 1);
+        }
+
+        function renderGridModal() {
+            const body = document.getElementById('gridModalBody');
+            let html = '';
+            questions.forEach((q, idx) => {
+                const flagged = !!reviewFlags[q.id];
+                const cls = getPaginationButtonClass(q, idx);
+                html += `<button onclick="goToQuestion(${idx})" class="pressable relative min-h-[44px] rounded-lg text-xs flex flex-col items-center justify-center tabular-nums ${cls}" title="Câu ${idx + 1} (${TOPIC_META[q.topic].short} · Câu ${q.origId})">
+                    <span class="font-bold leading-tight">${idx + 1}</span>
+                    <span class="text-[10px] opacity-80 leading-none mt-0.5">B${q.topic.replace('bai', '')}</span>
+                    ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border-2 border-white"></span>` : ''}
+                </button>`;
+            });
+            body.innerHTML = html;
+        }
+
+        function renderAll(shouldScrollPagination = false) {
+            const container = document.getElementById('questionsContainer');
+            if (viewMode === 'single') {
+                container.innerHTML = renderQuestionCard(questions[currentIndex], currentIndex);
+            } else {
+                container.innerHTML = questions.map((q, idx) => renderQuestionCard(q, idx)).join('');
+            }
+            renderPagination(shouldScrollPagination);
+            updateProgressUI();
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
